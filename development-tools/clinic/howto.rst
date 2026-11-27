@@ -672,6 +672,18 @@ type for ``self``, it's best to create your own converter, subclassing
     Write a pickled representation of the given object to the open file.
     [clinic start generated code]*/
 
+Some objects, such as ``set`` choose to disallow keyword arguments both in
+direct construction and construction of any sub types. To get that behavior pass
+``always_reject_kwargs=True`` to the self converter::
+
+    /*[clinic input]
+    StopIteration.__init__ as StopIteration_init
+        self: self(type="PyStopIterationObject *", always_reject_kwargs=True)
+        *args: tuple
+    [clinic start generated code]*/
+
+.. versionadded:: 3.16
+
 
 How to use the "defining class" converter
 -----------------------------------------
@@ -874,6 +886,10 @@ Just name them ``__new__`` or ``__init__`` as appropriate.  Notes:
   you may specify any signature for these functions that you like.
   (If your function doesn't support keywords, the parsing function
   generated will throw an exception if it receives any.)
+
+* To reject keyword arguments even for subclasses, use
+  ``always_reject_kwargs=True`` on the
+  :ref:`self converter <clinic-howto-self-converter>`.
 
 * :ref:`vectorcall protocol <python:vectorcall>` support can be added using the
   ``@vectorcall`` directive. This will output an additional function that can be
