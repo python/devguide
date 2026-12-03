@@ -127,7 +127,8 @@ For more details about translations and their progress, see
        | Josix Wang (:github-user:`josix`)
      - :github:`GitHub <python/python-docs-zh-tw>`
    * - `Turkish (tr) <https://docs.python.org/tr/>`__
-     - Ege Akman (:github-user:`egeakman`)
+     - | Ege Akman (:github-user:`egeakman`),
+       | Hasan Sezer Taşan (:github-user:`hasansezertasan`)
      - :github:`GitHub <python/python-docs-tr>`,
        `RTD <https://python-docs-tr.readthedocs.io/>`__
    * - `Ukrainian (uk) <https://docs.python.org/uk/>`__
