@@ -43,7 +43,12 @@ including proposed PR or issue titles and descriptions.
 Acceptable uses
 ===============
 
-Some of the acceptable uses of generative AI include:
+Issues labeled :gh-label:`easy` are reserved for contributors working without
+AI assistance. This applies to all work on the issue, including investigating
+the problem, writing code, tests or documentation, and drafting comments or
+pull requests.
+
+These are examples of acceptable uses of generative AI for other contributions.
 
 - Assistance with writing comments, especially in a non-native language
 - Gaining understanding of existing code
@@ -66,10 +71,11 @@ a real fix.
 How these guidelines are applied
 ================================
 
-Using AI tools is not a reason on its own for an issue or PR to be labeled
-or closed. When a maintainer thinks an issue or PR does not follow these
-guidelines, they may apply one of the following labels. A bot then posts a
-comment that links to this page.
+Maintainers close AI-assisted PRs that address :gh-label:`easy` issues.
+For other contributions, AI use alone does not warrant labeling or closure.
+When a maintainer thinks an issue or PR does not follow these guidelines,
+they may apply one of the following labels. A bot then posts a comment that
+links to this page.
 
 - :gh-label:`AI-needs-explanation`: the issue or PR stays open. Reply in your
   own words: explain what the change does or what the issue is about, and
