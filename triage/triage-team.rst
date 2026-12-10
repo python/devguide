@@ -62,16 +62,20 @@ Applying the AI policy labels
 =============================
 
 Use the AI policy labels for issues and PRs that don't follow the
-:ref:`guidelines for using AI tools <ai-tools>`. Don't apply them only because
-AI tools were used, or because the author disclosed using them.
+:ref:`guidelines for using AI tools <ai-tools>`. If you know a contributor used
+AI tools to address an :gh-label:`easy` issue, apply
+:gh-label:`AI-guidelines-not-met` to their PR. Leave the issue open for another
+contributor. For other contributions, don't apply the labels solely because
+the author used AI tools or disclosed their use.
 
 Apply only one of these labels to an issue or PR. When you add
 :gh-label:`AI-guidelines-not-met`, the bot automatically removes
 :gh-label:`AI-needs-explanation`. If you add both labels,
 :gh-label:`AI-guidelines-not-met` wins.
 
-* Start with :gh-label:`AI-needs-explanation`. The bot asks the author to
-  explain the work in their own words and leaves the issue or PR open.
+* If you need clarification, start with :gh-label:`AI-needs-explanation`.
+  The bot asks the author to explain the work in their own words and leaves
+  the issue or PR open.
 * Use :gh-label:`AI-guidelines-not-met` only for clear cases, such as a
   low-effort submission where the author is unlikely to engage with feedback.
   The bot posts a comment and closes the issue or PR. If you have any doubt,

@@ -118,7 +118,8 @@ Other labels
 
 * Use :gh-label:`AI-guidelines-not-met` for a clearly low-effort
   AI-assisted submission where you think the author is unlikely to engage with
-  feedback. The bot links to the :ref:`guidelines for using AI tools
+  feedback. Also use it for an AI-assisted PR addressing an :gh-label:`easy`
+  issue. The bot links to the :ref:`guidelines for using AI tools
   <ai-tools>` and closes the issue or PR. See the :ref:`triage team's guidance
   on applying the AI policy labels <triage-ai-labels>`.
 * Use :gh-label:`AI-needs-explanation` when you have concerns
@@ -128,7 +129,8 @@ Other labels
   <triage-ai-labels>`.
 * :gh-label:`build`/:gh-label:`performance`: for issues related
   to the build process or performance, respectively.
-* :gh-label:`easy`: for issues that are considered easy.
+* :gh-label:`easy`: for straightforward issues reserved for contributors
+  working without AI assistance (see :ref:`ai-tools`).
 * :gh-label:`infra`: for issues related to the infrastructure of the
   project (for example, GitHub Actions, dependabot, the buildbots).
 * :gh-label:`invalid`: for marking spam issues/PRs.
