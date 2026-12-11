@@ -39,4 +39,32 @@ function activateTab(tabName) {
       }
     }
   });
+
+  if (tabName === "macOS" || tabName === "Linux") {
+    activateUnixFallback(tabName);
+  }
 }
+
+function activateUnixFallback(tabName) {
+  document.querySelectorAll(".tab-set").forEach((tabSet) => {
+    const labels = Array.from(tabSet.querySelectorAll(":scope > .tab-label"));
+    if (labels.some((label) => label.textContent.trim() === tabName)) {
+      return;
+    }
+
+    const unixLabel = labels.find((label) =>
+      ["Unix", "Unix/macOS"].includes(label.textContent.trim()),
+    );
+    if (unixLabel?.control) {
+      unixLabel.control.checked = true;
+    }
+  });
+}
+
+document.addEventListener("click", (event) => {
+  const label = event.target.closest(".tab-label");
+  const tabName = label?.textContent.trim();
+  if (tabName === "macOS" || tabName === "Linux") {
+    activateUnixFallback(tabName);
+  }
+});
