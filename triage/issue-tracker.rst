@@ -180,6 +180,12 @@ It is possible to `create relationships between issues <issue-rel_>`_ to track
 dependencies and in case of meta-issues, to `add sub-issues <sub-issues_>`_
 to link to the other related issues.
 
+When several bug reports describe the same underlying fault, keep the issue
+that best describes that fault and close the other reports as duplicates of it.
+The oldest issue is often a good choice, but a newer report may contain more
+complete information. Associate the pull request and, when required, the NEWS
+entry with the issue you keep.
+
 By writing :samp:`Duplicate of #{NNN}` in a comment, you can
 `mark issues and PRs as duplicates <duplicates_>`_.
 
