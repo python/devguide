@@ -147,7 +147,7 @@ Install dependencies
 ====================
 
 This section explains how to install libraries which are needed to compile
-some of CPython's modules (for example, ``zlib``).
+CPython, as well as some of its modules (for example, ``zlib``).
 
 .. tab:: Linux
 
