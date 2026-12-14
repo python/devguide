@@ -288,6 +288,8 @@ to learn more about these options.
 
    $ ./configure --enable-optimizations --with-lto
 
+See :ref:`benchmarking-build` for how the build affects benchmark results.
+
 .. _windows-compiling:
 
 Windows
