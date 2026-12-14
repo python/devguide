@@ -672,7 +672,7 @@ type for ``self``, it's best to create your own converter, subclassing
     Write a pickled representation of the given object to the open file.
     [clinic start generated code]*/
 
-Some objects, such as ``set`` choose to disallow keyword arguments both in
+Some objects, such as ``set``, choose to disallow keyword arguments both in
 direct construction and construction of any sub types. To get that behavior pass
 ``always_reject_kwargs=True`` to the self converter::
 
