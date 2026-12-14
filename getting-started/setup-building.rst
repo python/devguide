@@ -366,7 +366,7 @@ checks that one should not skip.
    desired features.
 
    If you want to install these optional dependencies, consult the
-   :ref:`build-dependencies` section below.
+   :ref:`build-dependencies` section.
 
    If you don't need to install them, the basic steps for building Python
    for development is to configure it and then compile it.
