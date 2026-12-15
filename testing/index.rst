@@ -8,6 +8,7 @@ Testing and buildbots
    :maxdepth: 5
 
    run-write-tests
+   benchmarking
    silence-warnings
    coverage
    oss-fuzz
