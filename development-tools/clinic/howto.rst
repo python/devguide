@@ -673,7 +673,7 @@ type for ``self``, it's best to create your own converter, subclassing
     [clinic start generated code]*/
 
 Some objects, such as ``set``, choose to disallow keyword arguments both in
-direct construction and construction of any sub types. To get that behavior pass
+direct construction and construction of any subtypes. To get that behavior pass
 ``always_reject_kwargs=True`` to the self converter::
 
     /*[clinic input]
@@ -682,7 +682,8 @@ direct construction and construction of any sub types. To get that behavior pass
         *args: tuple
     [clinic start generated code]*/
 
-.. versionadded:: 3.16
+.. versionchanged:: 3.16
+   Added the *always_reject_kwargs* argument.
 
 
 How to use the "defining class" converter
