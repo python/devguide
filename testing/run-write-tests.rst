@@ -215,11 +215,6 @@ If you want more control over the number of runs, you can specify ``warmups`` an
 For instance, ``-R 3:2`` will first run the test 3 times to settle down the
 reference count, and then run it 2 more times to check for leaks.
 
-You can also execute the ``Tools/scripts/run_tests.py`` script as  found in a
-CPython checkout. The script tries to balance speed with thoroughness. But if
-you want the most thorough tests you should use the strenuous approach shown
-above.
-
 Locale support
 --------------
 
