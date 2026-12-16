@@ -36,7 +36,7 @@ Capitalization
    sentences: the first word is always capitalized and other words are
    only capitalized if there is a specific rule requiring it.
 
-In the Python documentation, the use of sentence case in section titles is
+In the Python documentation, the use of sentence case in page and section titles is
 preferable, but consistency within a unit is more important than
 following this rule.  If you add a section to a chapter where most
 sections are in title case, you can either convert all titles to

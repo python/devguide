@@ -12,6 +12,9 @@ day or weekend to fix. But because the "easy" classification is typically done
 at triage time it can turn out to be inaccurate, so do feel free to leave a
 comment if you think the classification no longer applies.
 
+These issues are a chance to practice investigating a problem and submitting
+a fix yourself. Work on them without AI assistance (see :ref:`ai-tools`).
+
 For the truly adventurous looking for a challenge, you can look for issues that
 are not considered easy and try to fix those. It must be warned, though, that
 it is quite possible that a bug that has been left open has been left into that

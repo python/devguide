@@ -30,8 +30,6 @@ and are provided for development and testing purposes only.
 Install Git
 ===========
 
-.. c_install_git_start
-
 CPython is developed using `Git <https://git-scm.com>`__ for version control. The Git
 command line program is named ``git``; this is also used to refer to Git
 itself. Git is easily available for all common operating systems.
@@ -54,14 +52,10 @@ itself. Git is easily available for all common operating systems.
   ``git push``, or ``git fetch``.  On Windows, you should also
   :ref:`enable autocrlf <autocrlf>`.
 
-.. c_install_git_end
-
 .. _checkout:
 
 Get the source code
 ===================
-
-.. c_get_source_code_start
 
 The CPython repo is hosted on GitHub. To get a copy of the source code you should
 :ref:`fork the Python repository on GitHub <fork-cpython>`, :ref:`create a local
@@ -142,14 +136,210 @@ To make sure your code is linted correctly, we recommend setting up
 
 Now pre-commit will run automatically on ``git commit``.
 
-.. c_get_source_code_end
-
 .. _compiling:
+
+.. _build-dependencies:
+.. _deps-on-linux:
+.. _macOS and OS X:
+.. _macOS:
+
+Install dependencies
+====================
+
+This section explains how to install libraries which are needed to compile
+CPython, as well as some of its modules (for example, ``zlib``).
+
+.. tab:: Linux
+
+   For Unix-based systems, we try to use system libraries whenever available.
+   This means optional components will only build if the relevant system headers
+   are available. The best way to obtain these headers varies by distribution,
+   but commands for some popular distributions are given below.
+
+   .. tab:: Fedora / RHEL / CentOS
+
+      On **Fedora**, **RHEL**, **CentOS** and other ``dnf``-based systems::
+
+         $ sudo dnf install git pkg-config
+         $ sudo dnf install dnf-plugins-core  # install this to use 'dnf builddep'
+         $ sudo dnf builddep python3
+
+      Some optional development dependencies are not included in the above.
+      To install some additional dependencies for optional build and test components::
+
+         $ sudo dnf install \
+               gcc gcc-c++ gdb lzma glibc-devel libstdc++-devel openssl-devel \
+               readline-devel zlib-devel libzstd-devel libffi-devel bzip2-devel \
+               xz-devel sqlite sqlite-devel sqlite-libs libuuid-devel gdbm-devel \
+               perf expat expat-devel mpdecimal-devel tk-devel python3-pip
+
+   .. tab:: Debian / Ubuntu
+
+      On **Debian**, **Ubuntu**, and other ``apt``-based systems, try to get the
+      dependencies for the Python you're working on by using the ``apt`` command.
+
+      First, make sure you have enabled the source packages in the sources list.
+      Where those live depends on your release.
+
+      On **Ubuntu 24.04 and later**, and on other releases using the deb822
+      format, the sources are in ``/etc/apt/sources.list.d/ubuntu.sources``.
+      Add ``deb-src`` to the ``Types`` field of the entries you want sources
+      for::
+
+         $ sudo nano /etc/apt/sources.list.d/ubuntu.sources
+
+      changing::
+
+         Types: deb
+
+      to::
+
+         Types: deb deb-src
+
+      On **Ubuntu 22.04 and other releases using the one-line format**, add the
+      location of the source packages, including URL, distribution name and
+      component name, to ``/etc/apt/sources.list``. Taking Ubuntu 22.04 LTS
+      (Jammy Jellyfish) as the example::
+
+         $ deb-src http://archive.ubuntu.com/ubuntu/ jammy main
+
+      Alternatively, uncomment the lines with ``deb-src`` using an editor, for
+      example::
+
+         $ sudo nano /etc/apt/sources.list
+
+      For other distributions, like Debian, change the URL and names to correspond
+      with the specific distribution.
+
+      Then you should update the packages index::
+
+         $ sudo apt-get update
+
+      Now you can install the build dependencies via ``apt``::
+
+         $ sudo apt-get build-dep python3
+         $ sudo apt-get install pkg-config
+
+      If you want to build all optional modules, install the following packages and
+      their dependencies::
+
+         $ sudo apt-get install build-essential gdb lcov pkg-config \
+               libbz2-dev libffi-dev libgdbm-dev libgdbm-compat-dev liblzma-dev \
+               libncurses5-dev libreadline6-dev libsqlite3-dev libssl-dev \
+               lzma lzma-dev tk-dev uuid-dev zlib1g-dev libmpdec-dev libzstd-dev \
+               inetutils-inetd
+
+      Note that Debian 12 and Ubuntu 24.04 do not have the ``libmpdec-dev``
+      package.  You can remove it from the install list above: for Python 3.14
+      and older, the build will use a bundled version; for Python 3.15, the
+      build will use the bundled version only if you pass
+      ``--without-system-libmpdec`` to ``configure``.  Otherwise, and for
+      Python 3.16 and newer, where the bundled copy has been removed, the
+      :mod:`decimal` module will fall back to its slower pure-Python
+      implementation.  We recommend using the system
+      `libmpdec <https://www.bytereef.org/mpdecimal/doc/libmpdec/>`__ library.
+      Either build it from sources or install this package from
+      https://deb.sury.org.
+
+.. tab:: macOS
+
+   For **macOS systems** (versions 10.9+),
+   the Developer Tools can be downloaded and installed automatically;
+   you do not need to download the complete Xcode application.
+
+   If necessary, run the following::
+
+      $ xcode-select --install
+
+   This also installs the macOS SDK, which contains the system header files
+   (``xcrun --show-sdk-path`` prints its location).
+
+   .. _Homebrew: https://brew.sh
+
+   .. _MacPorts: https://www.macports.org
+
+   Also note that macOS does not include several libraries used by the Python
+   standard library, including ``liblzma``, so expect to see some extension module
+   build failures unless you install local copies of them.  As of OS X 10.11,
+   Apple no longer provides header files for the deprecated system version of
+   OpenSSL which means that you will not be able to build the ``_ssl`` extension.
+   One solution is to install these libraries from a third-party package
+   manager, like Homebrew_ or MacPorts_, and then add the appropriate paths
+   for the header and library files to your ``configure`` command.
+
+   .. tab:: Homebrew
+
+      For **Homebrew**, install dependencies using ``brew``::
+
+         $ brew bundle --file=Misc/Brewfile
+
+      Then configure::
+
+         $ GDBM_CFLAGS="-I$(brew --prefix gdbm)/include" \
+            GDBM_LIBS="-L$(brew --prefix gdbm)/lib -lgdbm" \
+            ./configure --config-cache \
+                        --with-pydebug \
+                        --with-openssl="$(brew --prefix openssl@3)"
+
+   .. tab:: MacPorts
+
+      For **MacPorts**, install dependencies using ``port``::
+
+         $ sudo port install pkgconfig openssl xz gdbm tk +quartz mpdecimal zstd
+
+      Then configure::
+
+         $ GDBM_CFLAGS="-I$(dirname $(dirname $(which port)))/include" \
+            GDBM_LIBS="-L$(dirname $(dirname $(which port)))/lib -lgdbm" \
+            ./configure --config-cache \
+                        --with-pydebug
+
+   There will sometimes be optional modules added for a new release which
+   won't yet be identified in the OS-level build dependencies. In those cases,
+   just ask for assistance in the *Core Development* category on :ref:`help-discourse`.
+
+   Explaining how to build optional dependencies on a Unix-based system without
+   root access is beyond the scope of this guide.
+
+   For more details on various options and considerations for building, refer
+   to the `macOS README
+   <https://github.com/python/cpython/blob/main/Mac/README.rst>`__.
+
+   .. note:: While you need a C compiler to build CPython, you don't need any
+      knowledge of the C language to contribute!  Vast areas of CPython are
+      written completely in Python: as of this writing, CPython contains slightly
+      more Python code than C.
+
+.. tab:: Windows
+
+   On Windows, extensions are already included and built automatically.
+
+.. tab:: Android
+
+   The BeeWare project maintains `scripts for building Android dependencies`_,
+   and distributes `pre-compiled Android binaries`_ for each of them.
+   These binaries are automatically downloaded and used by the CPython
+   build script at :cpy-file:`Platforms/Android`.
+
+   .. _scripts for building Android dependencies: https://github.com/beeware/cpython-android-source-deps
+   .. _pre-compiled Android binaries: https://github.com/beeware/cpython-android-source-deps/releases
+
+.. tab:: iOS
+
+   The BeeWare project maintains `scripts for building iOS dependencies`_,
+   and distributes `pre-compiled iOS binaries`_ for each of them.
+   These binaries are automatically downloaded and used by the CPython
+   build script at :cpy-file:`Platforms/Apple`.
+
+   If you are building for Python 3.13, you will need to manually download
+   and install these binaries, and provide the path to the binaries as part
+   of the call to ``configure``.
+
+   .. _scripts for building iOS dependencies: https://github.com/beeware/cpython-apple-source-deps
+   .. _pre-compiled iOS binaries: https://github.com/beeware/cpython-apple-source-deps/releases
 
 Compile and build
 =================
-
-.. c_compile_and_build_start
 
 CPython provides several compilation flags which help with debugging various
 things. While all of the known flags can be found in the
@@ -745,222 +935,10 @@ run on a physical device. See the `iOS README
 <https://github.com/python/cpython/blob/main/Platforms/Apple/iOS/README.md#debugging-test-failures>`__
 for details.
 
-.. c_compile_and_build_end
-
-.. _build-dependencies:
-.. _deps-on-linux:
-.. _macOS and OS X:
-.. _macOS:
-
-Install dependencies
-====================
-
-.. c_install_dependencies_start
-
-This section explains how to install libraries which are needed to compile
-some of CPython's modules (for example, ``zlib``).
-
-.. tab:: Linux
-
-   For Unix-based systems, we try to use system libraries whenever available.
-   This means optional components will only build if the relevant system headers
-   are available. The best way to obtain these headers varies by distribution,
-   but commands for some popular distributions are given below.
-
-   .. tab:: Fedora / RHEL / CentOS
-
-      On **Fedora**, **RHEL**, **CentOS** and other ``dnf``-based systems::
-
-         $ sudo dnf install git pkg-config
-         $ sudo dnf install dnf-plugins-core  # install this to use 'dnf builddep'
-         $ sudo dnf builddep python3
-
-      Some optional development dependencies are not included in the above.
-      To install some additional dependencies for optional build and test components::
-
-         $ sudo dnf install \
-               gcc gcc-c++ gdb lzma glibc-devel libstdc++-devel openssl-devel \
-               readline-devel zlib-devel libzstd-devel libffi-devel bzip2-devel \
-               xz-devel sqlite sqlite-devel sqlite-libs libuuid-devel gdbm-libs \
-               perf expat expat-devel mpdecimal python3-pip
-
-   .. tab:: Debian / Ubuntu
-
-      On **Debian**, **Ubuntu**, and other ``apt``-based systems, try to get the
-      dependencies for the Python you're working on by using the ``apt`` command.
-
-      First, make sure you have enabled the source packages in the sources list.
-      Where those live depends on your release.
-
-      On **Ubuntu 24.04 and later**, and on other releases using the deb822
-      format, the sources are in ``/etc/apt/sources.list.d/ubuntu.sources``.
-      Add ``deb-src`` to the ``Types`` field of the entries you want sources
-      for::
-
-         $ sudo nano /etc/apt/sources.list.d/ubuntu.sources
-
-      changing::
-
-         Types: deb
-
-      to::
-
-         Types: deb deb-src
-
-      On **Ubuntu 22.04 and other releases using the one-line format**, add the
-      location of the source packages, including URL, distribution name and
-      component name, to ``/etc/apt/sources.list``. Taking Ubuntu 22.04 LTS
-      (Jammy Jellyfish) as the example::
-
-         $ deb-src http://archive.ubuntu.com/ubuntu/ jammy main
-
-      Alternatively, uncomment the lines with ``deb-src`` using an editor, for
-      example::
-
-         $ sudo nano /etc/apt/sources.list
-
-      For other distributions, like Debian, change the URL and names to correspond
-      with the specific distribution.
-
-      Then you should update the packages index::
-
-         $ sudo apt-get update
-
-      Now you can install the build dependencies via ``apt``::
-
-         $ sudo apt-get build-dep python3
-         $ sudo apt-get install pkg-config
-
-      If you want to build all optional modules, install the following packages and
-      their dependencies::
-
-         $ sudo apt-get install build-essential gdb lcov pkg-config \
-               libbz2-dev libffi-dev libgdbm-dev libgdbm-compat-dev liblzma-dev \
-               libncurses5-dev libreadline6-dev libsqlite3-dev libssl-dev \
-               lzma lzma-dev tk-dev uuid-dev zlib1g-dev libmpdec-dev libzstd-dev \
-               inetutils-inetd
-
-      Note that Debian 12 and Ubuntu 24.04 do not have the ``libmpdec-dev``
-      package.  You can remove it from the install list above: for Python 3.14
-      and older, the build will use a bundled version; for Python 3.15, the
-      build will use the bundled version only if you pass
-      ``--without-system-libmpdec`` to ``configure``.  Otherwise, and for
-      Python 3.16 and newer, where the bundled copy has been removed, the
-      :mod:`decimal` module will fall back to its slower pure-Python
-      implementation.  We recommend using the system
-      `libmpdec <https://www.bytereef.org/mpdecimal/doc/libmpdec/>`__ library.
-      Either build it from sources or install this package from
-      https://deb.sury.org.
-
-.. tab:: macOS
-
-   For **macOS systems** (versions 10.9+),
-   the Developer Tools can be downloaded and installed automatically;
-   you do not need to download the complete Xcode application.
-
-   If necessary, run the following::
-
-      $ xcode-select --install
-
-   This also installs the macOS SDK, which contains the system header files
-   (``xcrun --show-sdk-path`` prints its location).
-
-   .. _Homebrew: https://brew.sh
-
-   .. _MacPorts: https://www.macports.org
-
-   Also note that macOS does not include several libraries used by the Python
-   standard library, including ``liblzma``, so expect to see some extension module
-   build failures unless you install local copies of them.  As of OS X 10.11,
-   Apple no longer provides header files for the deprecated system version of
-   OpenSSL which means that you will not be able to build the ``_ssl`` extension.
-   One solution is to install these libraries from a third-party package
-   manager, like Homebrew_ or MacPorts_, and then add the appropriate paths
-   for the header and library files to your ``configure`` command.
-
-   .. tab:: Homebrew
-
-      For **Homebrew**, install dependencies using ``brew``::
-
-         $ brew bundle --file=Misc/Brewfile
-
-      Then configure::
-
-         $ GDBM_CFLAGS="-I$(brew --prefix gdbm)/include" \
-            GDBM_LIBS="-L$(brew --prefix gdbm)/lib -lgdbm" \
-            ./configure --config-cache \
-                        --with-pydebug \
-                        --with-openssl="$(brew --prefix openssl@3)"
-
-   .. tab:: MacPorts
-
-      For **MacPorts**, install dependencies using ``port``::
-
-         $ sudo port install pkgconfig openssl xz gdbm tk +quartz mpdecimal zstd
-
-      Then configure::
-
-         $ GDBM_CFLAGS="-I$(dirname $(dirname $(which port)))/include" \
-            GDBM_LIBS="-L$(dirname $(dirname $(which port)))/lib -lgdbm" \
-            ./configure --config-cache \
-                        --with-pydebug
-
-   And finally, run ``make``::
-
-      $ make -s -j8
-
-   There will sometimes be optional modules added for a new release which
-   won't yet be identified in the OS-level build dependencies. In those cases,
-   just ask for assistance in the *Core Development* category on :ref:`help-discourse`.
-
-   Explaining how to build optional dependencies on a Unix-based system without
-   root access is beyond the scope of this guide.
-
-   For more details on various options and considerations for building, refer
-   to the `macOS README
-   <https://github.com/python/cpython/blob/main/Mac/README.rst>`__.
-
-   .. note:: While you need a C compiler to build CPython, you don't need any
-      knowledge of the C language to contribute!  Vast areas of CPython are
-      written completely in Python: as of this writing, CPython contains slightly
-      more Python code than C.
-
-.. tab:: Windows
-
-   On Windows, extensions are already included and built automatically.
-
-.. tab:: Android
-
-   The BeeWare project maintains `scripts for building Android dependencies`_,
-   and distributes `pre-compiled Android binaries`_ for each of them.
-   These binaries are automatically downloaded and used by the CPython
-   build script at :cpy-file:`Platforms/Android`.
-
-   .. _scripts for building Android dependencies: https://github.com/beeware/cpython-android-source-deps
-   .. _pre-compiled Android binaries: https://github.com/beeware/cpython-android-source-deps/releases
-
-.. tab:: iOS
-
-   The BeeWare project maintains `scripts for building iOS dependencies`_,
-   and distributes `pre-compiled iOS binaries`_ for each of them.
-   These binaries are automatically downloaded and used by the CPython
-   build script at :cpy-file:`Platforms/Apple`.
-
-   If you are building for Python 3.13, you will need to manually download
-   and install these binaries, and provide the path to the binaries as part
-   of the call to ``configure``.
-
-   .. _scripts for building iOS dependencies: https://github.com/beeware/cpython-apple-source-deps
-   .. _pre-compiled iOS binaries: https://github.com/beeware/cpython-apple-source-deps/releases
-
-.. c_install_dependencies_end
-
 .. _regenerate_configure:
 
 Regenerate ``configure``
 ========================
-
-.. c_regenerate_configure_start
 
 If a change is made to Python which relies on some POSIX system-specific
 functionality (such as using a new system call), it is necessary to update the
@@ -1000,12 +978,8 @@ and make sure the :file:`pkg.m4` macro file located in the appropriate
    :program:`autoreconf` runs :program:`autoconf` and a number of other tools
    repeatedly as appropriate.
 
-.. c_regenerate_configure_end
-
 Regenerate the ABI dump
 =======================
-
-.. c_regenerate_abi_start
 
 Maintenance branches (not ``main``) have a special file located in
 ``Doc/data/pythonX.Y.abi`` that allows us to know if a given pull request
@@ -1043,14 +1017,10 @@ Note that the ``ubuntu`` version used to execute the script matters and
 **must** match the version used by the CI to check the ABI. See the
 ``.github/workflows/build.yml`` file for more information.
 
-.. c_regenerate_abi_end
-
 .. _build_troubleshooting:
 
 Troubleshoot the build
 ======================
-
-.. c_build_troubleshooting_start
 
 This section lists some of the common problems that may arise during the
 compilation of Python, with proposed solutions.
@@ -1070,8 +1040,6 @@ To overcome this problem, auto-generated files are also checked into the
 Git repository. So if you don't touch the auto-generation scripts, there's
 no real need to auto-generate anything.
 
-.. c_build_troubleshooting_end
-
 Editors and tools
 =================
 
@@ -1086,8 +1054,6 @@ is needed for coding *in* Python, see :ref:`resources`.
 
 Directory structure
 ===================
-
-.. c_directory_structure_start
 
 There are several top-level directories in the CPython source tree. Knowing what
 each one is meant to hold will help you find where a certain piece of
@@ -1143,8 +1109,6 @@ every rule.
 ``Tools``
      Various tools that are (or have been) used to maintain Python.
 
-.. c_directory_structure_end
-
 
 .. _using-a-container:
 
@@ -1159,8 +1123,6 @@ the `cpython-devcontainers repo`_ in some way.
 
 Contribute using GitHub Codespaces
 ----------------------------------
-
-.. c_codespaces_start
 
 .. _codespaces-whats-codespaces:
 
@@ -1236,7 +1198,6 @@ select the option ``Open in VS Code``. You will still be working on the remote
 codespace instance, thus using the remote instance's compute power. The compute
 power may be a much higher spec than your local machine which can be helpful.
 
-.. c_codespaces_end
 
 .. _devcontainer-directly:
 

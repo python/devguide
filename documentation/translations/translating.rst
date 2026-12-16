@@ -119,12 +119,16 @@ For more details about translations and their progress, see
        | Hari (:github-user:`nammahari`)
      - :github:`GitHub <Terminal-Joint/python-docs-ta>`,
        `Discord <https://discord.gg/JNWjefK2yG>`__
+   * - Telugu (te)
+     - Divya Chukkapalli (:github-user:`divya0795`)
+     - :github:`GitHub <divya0795/python-docs-te>`
    * - `Traditional Chinese (zh-tw) <https://docs.python.org/zh-tw/>`__
      - | 王威翔 Matt Wang (:github-user:`mattwang44`),
        | Josix Wang (:github-user:`josix`)
      - :github:`GitHub <python/python-docs-zh-tw>`
    * - `Turkish (tr) <https://docs.python.org/tr/>`__
-     - Ege Akman (:github-user:`egeakman`)
+     - | Ege Akman (:github-user:`egeakman`),
+       | Hasan Sezer Taşan (:github-user:`hasansezertasan`)
      - :github:`GitHub <python/python-docs-tr>`,
        `RTD <https://python-docs-tr.readthedocs.io/>`__
    * - `Ukrainian (uk) <https://docs.python.org/uk/>`__
