@@ -354,9 +354,9 @@ checks that one should not skip.
 .. seealso:: The effects of various configure and build flags are documented in
    the `Python configure docs <https://docs.python.org/dev/using/configure.html>`__.
 
-.. _unix-compiling:
-
 .. tab:: Unix
+
+   .. _unix-compiling:
 
    The core CPython interpreter only needs a C compiler to be built,
    however, some of the extension modules will need development headers

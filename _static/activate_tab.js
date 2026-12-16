@@ -68,3 +68,21 @@ document.addEventListener("click", (event) => {
     activateUnixFallback(tabName);
   }
 });
+
+// Content inside an unselected tab is hidden, so the browser can't scroll to
+// it. Select the tabs containing the anchor, then scroll.
+function activateTabForHash() {
+  const target = document.getElementById(
+    decodeURIComponent(location.hash.slice(1)),
+  );
+  // Walk outwards in case of nested tab sets.
+  let content = target?.closest(".tab-content");
+  while (content) {
+    activateTab(content.previousElementSibling.textContent.trim());
+    content = content.parentElement.closest(".tab-content");
+  }
+  target?.scrollIntoView();
+}
+
+document.addEventListener("DOMContentLoaded", activateTabForHash);
+window.addEventListener("hashchange", activateTabForHash);
