@@ -35,6 +35,7 @@ contributors through the process.
        * :ref:`devguide`
        * :ref:`ai-tools`
      -
+       * :ref:`quick-reference`
        * :ref:`setup`
        * :ref:`help`
        * :ref:`pullrequest`
