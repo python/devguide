@@ -229,9 +229,9 @@ Core team members may join by updating their Steering Council 🔒 `voter record
 with their Discord ID, to verify their identity.
 Then, someone already on the server may send a Discord invitation directly.
 A long-lived multiple-use invitation link may also be found in the private core
-team only section of the Discourse forum.
+team-only section of the Discourse forum.
 
-Triagers, documentarians, and core team members that would prefer not to add their
+Triagers, documentarians, and core team members who would prefer not to add their
 Discord ID to their Steering Council voter record may instead be vouched for
 by an existing member of the Discord server.
 The existing member should generate a single use invitation link for this, or invite
