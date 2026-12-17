@@ -39,4 +39,50 @@ function activateTab(tabName) {
       }
     }
   });
+
+  if (tabName === "macOS" || tabName === "Linux") {
+    activateUnixFallback(tabName);
+  }
 }
+
+function activateUnixFallback(tabName) {
+  document.querySelectorAll(".tab-set").forEach((tabSet) => {
+    const labels = Array.from(tabSet.querySelectorAll(":scope > .tab-label"));
+    if (labels.some((label) => label.textContent.trim() === tabName)) {
+      return;
+    }
+
+    const unixLabel = labels.find((label) =>
+      ["Unix", "Unix/macOS"].includes(label.textContent.trim()),
+    );
+    if (unixLabel?.control) {
+      unixLabel.control.checked = true;
+    }
+  });
+}
+
+document.addEventListener("click", (event) => {
+  const label = event.target.closest(".tab-label");
+  const tabName = label?.textContent.trim();
+  if (tabName === "macOS" || tabName === "Linux") {
+    activateUnixFallback(tabName);
+  }
+});
+
+// Content inside an unselected tab is hidden, so the browser can't scroll to
+// it. Select the tabs containing the anchor, then scroll.
+function activateTabForHash() {
+  const target = document.getElementById(
+    decodeURIComponent(location.hash.slice(1)),
+  );
+  // Walk outwards in case of nested tab sets.
+  let content = target?.closest(".tab-content");
+  while (content) {
+    activateTab(content.previousElementSibling.textContent.trim());
+    content = content.parentElement.closest(".tab-content");
+  }
+  target?.scrollIntoView();
+}
+
+document.addEventListener("DOMContentLoaded", activateTabForHash);
+window.addEventListener("hashchange", activateTabForHash);
