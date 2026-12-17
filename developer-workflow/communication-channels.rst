@@ -225,19 +225,22 @@ documentarians on the project are eligible to join the server. Joining the
 Discord server is entirely optional, as all essential communications occur on
 the mailing lists and Discourse forums.
 
-For core team members, a long-lived multiple-use invitation link for this server
-can be found in the private core team only section of the Discourse forum.
+Core team members may join by updating their Steering Council 🔒 `voter record`_
+with their Discord ID, to verify their identity.
+Then, someone already on the server may send a Discord invitation directly.
+A long-lived multiple-use invitation link may also be found in the private core
+team only section of the Discourse forum.
 
-For triagers and documentarians joining the Discord server, a single use invitation
-link should be generated and sent to them directly.
+Triagers, documentarians, and core team members that would prefer not to add their
+Discord ID to their Steering Council voter record may instead be vouched for
+by an existing member of the Discord server.
+The existing member should generate a single use invitation link for this, or invite
+the new user directly from Discord.
 
 When first joining the server, new users will only have access to the ``#welcome``
-and ``#rules-and-info`` channels. To link their Discord ID with their project
-role, core team members may update their Steering Council 🔒 `voter record`_ with
-their Discord ID before posting in the ``#welcome`` channel to request access
-to the rest of the server channels. Triagers, documentarians, and core team members
-that would prefer not to add their Discord ID to their Steering Council voter
-record may instead be vouched for by an existing member of the Discord server.
+and ``#rules-and-info`` channels.
+To request access to the rest of the channels, either link the voter record
+or vouch for the new member in a Discord message mentioning ``@Server Admin``.
 
 As a private, non-archived, forum, final decisions on design and development
 questions should not be made on Discord. Any conclusions from Discord discussions
