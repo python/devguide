@@ -124,6 +124,8 @@ be formatted correctly:
 * Reports that do not contain a potential security vulnerability (such as spam
   or requesting compliance or due-diligence work)
   will be discarded without a reply.
+  This includes questions, such as about bug bounties or rewards,
+  that give no indication of an actual vulnerability report.
 
 .. _collapsed section: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections
 
