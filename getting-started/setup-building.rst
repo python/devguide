@@ -354,584 +354,575 @@ checks that one should not skip.
 .. seealso:: The effects of various configure and build flags are documented in
    the `Python configure docs <https://docs.python.org/dev/using/configure.html>`__.
 
-.. _unix-compiling:
+.. tab:: Unix
 
-Unix
-----
+   .. _unix-compiling:
 
-The core CPython interpreter only needs a C compiler to be built,
-however, some of the extension modules will need development headers
-for additional libraries (such as the ``zlib`` library for compression).
-Depending on what you intend to work on, you might need to install these
-additional requirements so that the compiled interpreter supports the
-desired features.
+   The core CPython interpreter only needs a C compiler to be built,
+   however, some of the extension modules will need development headers
+   for additional libraries (such as the ``zlib`` library for compression).
+   Depending on what you intend to work on, you might need to install these
+   additional requirements so that the compiled interpreter supports the
+   desired features.
 
-If you want to install these optional dependencies, consult the
-:ref:`build-dependencies` section below.
+   If you want to install these optional dependencies, consult the
+   :ref:`build-dependencies` section.
 
-If you don't need to install them, the basic steps for building Python
-for development is to configure it and then compile it.
+   If you don't need to install them, the basic steps for building Python
+   for development is to configure it and then compile it.
 
-Configuration is typically::
+   Configuration is typically::
 
-   $ ./configure --with-pydebug
+      $ ./configure --with-pydebug
 
-More flags are available to ``configure``, but this is the minimum you should
-do to get a pydebug build of CPython.
+   More flags are available to ``configure``, but this is the minimum you should
+   do to get a pydebug build of CPython.
 
-.. tip::
-   To speed up repeated ``configure`` runs, use ``--config-cache`` (equivalent to ``--cache-file=config.cache``, short: ``-C``)::
+   .. tip::
+      To speed up repeated ``configure`` runs, use ``--config-cache`` (equivalent to ``--cache-file=config.cache``, short: ``-C``)::
 
-      $ ./configure --config-cache --with-pydebug
+         $ ./configure --config-cache --with-pydebug
 
-   This caches results in a :file:`config.cache` file. If you switch compilers or
-   significantly change your build environment, delete :file:`config.cache` before
-   re-running ``configure``.
+      This caches results in a :file:`config.cache` file. If you switch compilers or
+      significantly change your build environment, delete :file:`config.cache` before
+      re-running ``configure``.
 
-.. note::
-   You might need to run ``make clean`` before or after re-running ``configure``
-   in a particular build directory.
+   .. note::
+      You might need to run ``make clean`` before or after re-running ``configure``
+      in a particular build directory.
 
-Once ``configure`` is done, you can then compile CPython with::
+   Once ``configure`` is done, you can then compile CPython with::
 
-   $ make -s -j $(nproc)
+      $ make -s -j $(nproc)
 
-This will build CPython with only warnings and errors being printed to
-stderr. The ``-j`` argument means that :program:`make` will concurrently run
-tasks, limiting the number of parallel jobs to the number of CPU cores in your
-computer. You can adjust the number passed to the ``-j`` flag to change
-the limit on parallel jobs, which can trade RAM usage versus compilation time.
+   This will build CPython with only warnings and errors being printed to
+   stderr. The ``-j`` argument means that :program:`make` will concurrently run
+   tasks, limiting the number of parallel jobs to the number of CPU cores in your
+   computer. You can adjust the number passed to the ``-j`` flag to change
+   the limit on parallel jobs, which can trade RAM usage versus compilation time.
 
-At the end of the build you should see a success message, followed
-by a list of extension modules that haven't been built because their
-dependencies were missing:
+   At the end of the build you should see a success message, followed
+   by a list of extension modules that haven't been built because their
+   dependencies were missing:
 
-.. code-block:: none
+   .. code-block:: none
 
-   The necessary bits to build these optional modules were not found:
-   _gdbm
-   To find the necessary bits, look in configure.ac and config.log.
+      The necessary bits to build these optional modules were not found:
+      _gdbm
+      To find the necessary bits, look in configure.ac and config.log.
 
-   Checked 106 modules (31 built-in, 74 shared, 0 n/a on macosx-13.4-arm64, 0 disabled, 1 missing, 0 failed on import)
+      Checked 106 modules (31 built-in, 74 shared, 0 n/a on macosx-13.4-arm64, 0 disabled, 1 missing, 0 failed on import)
 
-If the build failed and you are using a C89 or C99-compliant compiler,
-please open a bug report on the `issue tracker`_.
+   If the build failed and you are using a C89 or C99-compliant compiler,
+   please open a bug report on the `issue tracker`_.
 
-If you decide to :ref:`build-dependencies`, you will need to re-run both
-``configure`` and ``make``.
+   If you decide to :ref:`build-dependencies`, you will need to re-run both
+   ``configure`` and ``make``.
 
-.. _mac-python.exe:
+   .. _mac-python.exe:
 
-Once CPython is done building you will then have a working build
-that can be run in-place; ``./python`` on most machines (and what is used in
-all examples), ``./python.exe`` wherever a case-insensitive filesystem is used
-(for example, on macOS by default), in order to avoid conflicts with the ``Python``
-directory. There is normally no need to install your built copy
-of Python! The interpreter will realize where it is being run from
-and thus use the files found in the working copy.  If you are worried
-you might accidentally install your working copy build, you can add
-``--prefix=/tmp/python`` to the configuration step.  When running from your
-working directory, it is best to avoid using the ``--enable-shared`` flag
-to ``configure``; unless you are very careful, you may accidentally run
-with code from an older, installed shared Python library rather than from
-the interpreter you just built.
+   Once CPython is done building you will then have a working build
+   that can be run in-place; ``./python`` on most machines (and what is used in
+   all examples), ``./python.exe`` wherever a case-insensitive filesystem is used
+   (for example, on macOS by default), in order to avoid conflicts with the ``Python``
+   directory. There is normally no need to install your built copy
+   of Python! The interpreter will realize where it is being run from
+   and thus use the files found in the working copy.  If you are worried
+   you might accidentally install your working copy build, you can add
+   ``--prefix=/tmp/python`` to the configuration step.  When running from your
+   working directory, it is best to avoid using the ``--enable-shared`` flag
+   to ``configure``; unless you are very careful, you may accidentally run
+   with code from an older, installed shared Python library rather than from
+   the interpreter you just built.
 
 
-Clang
-^^^^^
+   .. rubric:: Clang
 
-If you are using clang_ to build CPython, some flags you might want to set to
-quiet some standard warnings which are specifically superfluous to CPython are
-``-Wno-unused-value -Wno-empty-body -Qunused-arguments``. You can set your
-``CFLAGS`` environment variable to these flags when running ``configure``.
+   If you are using clang_ to build CPython, some flags you might want to set to
+   quiet some standard warnings which are specifically superfluous to CPython are
+   ``-Wno-unused-value -Wno-empty-body -Qunused-arguments``. You can set your
+   ``CFLAGS`` environment variable to these flags when running ``configure``.
 
-If you are using clang_ with ccache_, turn off the noisy
-``parentheses-equality`` warnings with the ``-Wno-parentheses-equality`` flag.
-These warnings are caused by clang not  having enough information to detect
-that extraneous parentheses in expanded macros are valid, because the
-preprocessing is done separately by ccache.
+   If you are using clang_ with ccache_, turn off the noisy
+   ``parentheses-equality`` warnings with the ``-Wno-parentheses-equality`` flag.
+   These warnings are caused by clang not  having enough information to detect
+   that extraneous parentheses in expanded macros are valid, because the
+   preprocessing is done separately by ccache.
 
-If you are using LLVM 2.8, also use the ``-no-integrated-as`` flag in order to
-build the :py:mod:`ctypes` module (without the flag the rest of CPython will
-still build properly).
+   If you are using LLVM 2.8, also use the ``-no-integrated-as`` flag in order to
+   build the :py:mod:`ctypes` module (without the flag the rest of CPython will
+   still build properly).
 
 
-Optimization
-^^^^^^^^^^^^
+   .. rubric:: Optimization
 
-If you are trying to improve CPython's performance, you will probably want
-to use an optimized build of CPython. It can take a lot longer to build CPython
-with optimizations enabled, and it's usually not necessary to do so. However,
-it's essential if you want accurate benchmark results for a proposed performance
-optimization.
+   If you are trying to improve CPython's performance, you will probably want
+   to use an optimized build of CPython. It can take a lot longer to build CPython
+   with optimizations enabled, and it's usually not necessary to do so. However,
+   it's essential if you want accurate benchmark results for a proposed performance
+   optimization.
 
-For an optimized build of Python, use
-``configure --enable-optimizations --with-lto``.
-This sets the default make targets up to enable Profile Guided Optimization (PGO)
-and may be used to auto-enable Link Time Optimization (LTO) on some platforms.
-See :option:`python:--enable-optimizations` and :option:`python:--with-lto`
-to learn more about these options.
+   For an optimized build of Python, use
+   ``configure --enable-optimizations --with-lto``.
+   This sets the default make targets up to enable Profile Guided Optimization (PGO)
+   and may be used to auto-enable Link Time Optimization (LTO) on some platforms.
+   See :option:`python:--enable-optimizations` and :option:`python:--with-lto`
+   to learn more about these options.
 
-.. code:: console
+   .. code:: console
 
-   $ ./configure --enable-optimizations --with-lto
+      $ ./configure --enable-optimizations --with-lto
 
-.. _windows-compiling:
+.. tab:: Windows
 
-Windows
--------
+   .. _windows-compiling:
 
-.. note:: If you are using the Windows Subsystem for Linux (WSL),
-   :ref:`clone the repository <checkout>` from a native Windows shell program
-   like PowerShell or the ``cmd.exe`` command prompt,
-   and use a build of Git targeted for Windows,
-   for example, the `Git for Windows download from the official Git website`_.
-   Otherwise, Visual Studio will not be able to find all the project's files
-   and will fail the build.
+   .. note:: If you are using the Windows Subsystem for Linux (WSL),
+      :ref:`clone the repository <checkout>` from a native Windows shell program
+      like PowerShell or the ``cmd.exe`` command prompt,
+      and use a build of Git targeted for Windows,
+      for example, the `Git for Windows download from the official Git website`_.
+      Otherwise, Visual Studio will not be able to find all the project's files
+      and will fail the build.
 
-For a concise step by step summary of building Python on Windows,
-you can read `Victor Stinner's guide`_.
+   For a concise step by step summary of building Python on Windows,
+   you can read `Victor Stinner's guide`_.
 
-All supported versions of Python can be built
-using Microsoft Visual Studio 2017 or later.
-You can download and use any of the free or paid versions of `Visual Studio`_.
+   All supported versions of Python can be built
+   using Microsoft Visual Studio 2017 or later.
+   You can download and use any of the free or paid versions of `Visual Studio`_.
 
-When installing it, select the :guilabel:`Python development` workload
-and the optional :guilabel:`Python native development tools` component
-to obtain all of the necessary build tools.
-You can find Git for Windows on the :guilabel:`Individual components` tab
-if you don't already have it installed.
+   When installing it, select the :guilabel:`Python development` workload
+   and the optional :guilabel:`Python native development tools` component
+   to obtain all of the necessary build tools.
+   You can find Git for Windows on the :guilabel:`Individual components` tab
+   if you don't already have it installed.
 
-.. note:: If you want to build MSI installers, be aware that the build toolchain
-   for them has a dependency on the Microsoft .NET Framework Version 3.5
-   (which may not be included on recent versions of Windows, such as Windows 10).
-   If you are building on a recent Windows version, use the Control Panel
-   (:menuselection:`Programs --> Programs and Features --> Turn Windows Features on or off`)
-   and ensure that the entry
-   :guilabel:`.NET Framework 3.5 (includes .NET 2.0 and 3.0)` is enabled.
+   .. note:: If you want to build MSI installers, be aware that the build toolchain
+      for them has a dependency on the Microsoft .NET Framework Version 3.5
+      (which may not be included on recent versions of Windows, such as Windows 10).
+      If you are building on a recent Windows version, use the Control Panel
+      (:menuselection:`Programs --> Programs and Features --> Turn Windows Features on or off`)
+      and ensure that the entry
+      :guilabel:`.NET Framework 3.5 (includes .NET 2.0 and 3.0)` is enabled.
 
-Your first build should use the command line to ensure any external dependencies
-are downloaded:
+   Your first build should use the command line to ensure any external dependencies
+   are downloaded:
 
-.. code-block:: batch
+   .. code-block:: batch
 
-   PCbuild\build.bat -c Debug
+      PCbuild\build.bat -c Debug
 
-The above command line build uses the ``-c Debug`` argument
-to build in the ``Debug`` configuration,
-which enables checks and assertions helpful for developing Python.
-By default, it builds in the ``Release`` configuration
-and for the 64-bit ``x64`` platform rather than 32-bit ``Win32``;
-use ``-c`` and ``-p`` to control build config and platform, respectively.
+   The above command line build uses the ``-c Debug`` argument
+   to build in the ``Debug`` configuration,
+   which enables checks and assertions helpful for developing Python.
+   By default, it builds in the ``Release`` configuration
+   and for the 64-bit ``x64`` platform rather than 32-bit ``Win32``;
+   use ``-c`` and ``-p`` to control build config and platform, respectively.
 
-After this build succeeds, you can open the ``PCbuild\pcbuild.sln`` solution
-in the Visual Studio IDE to continue development, if you prefer.
-When building in Visual Studio,
-make sure to select build settings that match what you used with the script
-(the :guilabel:`Debug` configuration and the :guilabel:`x64` platform)
-from the dropdown menus in the toolbar.
+   After this build succeeds, you can open the ``PCbuild\pcbuild.sln`` solution
+   in the Visual Studio IDE to continue development, if you prefer.
+   When building in Visual Studio,
+   make sure to select build settings that match what you used with the script
+   (the :guilabel:`Debug` configuration and the :guilabel:`x64` platform)
+   from the dropdown menus in the toolbar.
 
-.. note::
+   .. note::
 
-   If you need to change the build configuration or platform,
-   build once with the ``build.bat`` script set to those options first
-   before building with them in VS to ensure all files are rebuilt properly,
-   or you may encounter errors when loading modules that were not rebuilt.
+      If you need to change the build configuration or platform,
+      build once with the ``build.bat`` script set to those options first
+      before building with them in VS to ensure all files are rebuilt properly,
+      or you may encounter errors when loading modules that were not rebuilt.
 
-   Avoid selecting the ``PGInstrument`` and ``PGUpdate`` configurations,
-   as these are intended for PGO builds and not for normal development.
+      Avoid selecting the ``PGInstrument`` and ``PGUpdate`` configurations,
+      as these are intended for PGO builds and not for normal development.
 
-You can run the build of Python you've compiled with:
+   You can run the build of Python you've compiled with:
 
-.. code-block:: batch
+   .. code-block:: batch
 
-   PCbuild\amd64\python_d.exe
+      PCbuild\amd64\python_d.exe
 
-See the `PCBuild readme`_ for more details on what other software is necessary
-and how to build.
+   See the `PCBuild readme`_ for more details on what other software is necessary
+   and how to build.
 
-.. _Victor Stinner's guide: https://web.archive.org/web/20220907075854/https://cpython-core-tutorial.readthedocs.io/en/latest/build_cpython_windows.html
-.. _Visual Studio: https://visualstudio.microsoft.com/
-.. _PCBuild readme: https://github.com/python/cpython/blob/main/PCbuild/readme.txt
-.. _Git for Windows download from the official Git website: https://git-scm.com/download/win
+   .. _Victor Stinner's guide: https://web.archive.org/web/20220907075854/https://cpython-core-tutorial.readthedocs.io/en/latest/build_cpython_windows.html
+   .. _Visual Studio: https://visualstudio.microsoft.com/
+   .. _PCBuild readme: https://github.com/python/cpython/blob/main/PCbuild/readme.txt
+   .. _Git for Windows download from the official Git website: https://git-scm.com/download/win
 
 
-.. _wasi-compiling:
+.. tab:: WASI
 
-WASI
-----
+   .. _wasi-compiling:
 
-WASI_ is a system interface standard for WebAssembly_. Through a combination of
-C compilers that can target WebAssembly and `wasi-libc`_ providing
-POSIX-compatible shims for WASI, it's possible for CPython to run on a WASI
-host/runtime as a *guest*.
+   WASI_ is a system interface standard for WebAssembly_. Through a combination of
+   C compilers that can target WebAssembly and `wasi-libc`_ providing
+   POSIX-compatible shims for WASI, it's possible for CPython to run on a WASI
+   host/runtime as a *guest*.
 
-.. note::
+   .. note::
 
-   The instructions below assume a Unix-based OS due to cross-compilation for
-   CPython being designed for ``./configure`` / ``make``.
+      The instructions below assume a Unix-based OS due to cross-compilation for
+      CPython being designed for ``./configure`` / ``make``.
 
-To build for WASI, you will need to cross-compile CPython. This requires a C
-compiler just like building for :ref:`Unix <unix-compiling>` as well as:
+   To build for WASI, you will need to cross-compile CPython. This requires a C
+   compiler just like building for :ref:`Unix <unix-compiling>` as well as:
 
-1. A C compiler that can target WebAssembly (for example, `WASI SDK`_)
-2. A WASI host/runtime (for example, Wasmtime_)
-3. A system install of Python 3.11 or newer to run the build scripts
+   1. A C compiler that can target WebAssembly (for example, `WASI SDK`_)
+   2. A WASI host/runtime (for example, Wasmtime_)
+   3. A system install of Python 3.11 or newer to run the build scripts
 
-All of this is provided in the WASI :ref:`dev container <using-a-container>`
-(which you can select as an alternative container when using a
-:ref:`codespace <codespaces-whats-codespaces>`). You can also use what's
-installed in the container as a reference of what versions of these tools are
-known to work.
+   All of this is provided in the WASI :ref:`dev container <using-a-container>`
+   (which you can select as an alternative container when using a
+   :ref:`codespace <codespaces-whats-codespaces>`). You can also use what's
+   installed in the container as a reference of what versions of these tools are
+   known to work.
 
-.. note::
+   .. note::
 
-   CPython has only been verified with the certain tools for WASI. Using
-   other compilers, hosts, or WASI versions *should* work, but the tools
-   and their versions specified in the container and build scripts are
-   tested via a :ref:`buildbot <buildbots>`.
+      CPython has only been verified with the certain tools for WASI. Using
+      other compilers, hosts, or WASI versions *should* work, but the tools
+      and their versions specified in the container and build scripts are
+      tested via a :ref:`buildbot <buildbots>`.
 
-Building for WASI requires doing a cross-build where you have a *build* Python
-to help produce a WASI build of CPython (technically it's a "host x host"
-cross-build because the build Python is also the target Python while the host
-build is the WASI build). This means you effectively build CPython twice: once
-to have a version of Python for the build system to use and another that's the
-build you ultimately care about (that is, the build Python is not meant for use
-by you directly, only the build system).
+   Building for WASI requires doing a cross-build where you have a *build* Python
+   to help produce a WASI build of CPython (technically it's a "host x host"
+   cross-build because the build Python is also the target Python while the host
+   build is the WASI build). This means you effectively build CPython twice: once
+   to have a version of Python for the build system to use and another that's the
+   build you ultimately care about (that is, the build Python is not meant for use
+   by you directly, only the build system).
 
-The easiest way to get a debug build of CPython for WASI is to run the
-following command:
+   The easiest way to get a debug build of CPython for WASI is to run the
+   following command:
 
-.. tab:: Python 3.15+
+   .. tab:: Python 3.15+
+
+      .. code-block:: shell
+
+         python Platforms/WASI build --quiet -- --config-cache --with-pydebug
+
+   .. tab:: Python 3.14
+
+      .. code-block:: shell
+
+         python Tools/wasm/wasi build --quiet -- --config-cache --with-pydebug
+
+   .. tab:: Python 3.13
+
+      .. code-block:: shell
+
+         python Tools/wasm/wasi.py build --quiet -- --config-cache --with-pydebug
+
+   That single command will configure and build both the build Python and the
+   WASI build in the ``cross-build/`` directory.
+
+   You can also do each configuration and build step separately; the command above
+   is a convenience wrapper around the following commands:
+
+   .. tab:: Python 3.15+
+
+      .. code-block:: shell
+
+         $ python Platforms/WASI configure-build-python --quiet -- --config-cache --with-pydebug
+         $ python Platforms/WASI make-build-python --quiet
+         $ python Platforms/WASI configure-host --quiet -- --config-cache
+         $ python Platforms/WASI make-host --quiet
+
+   .. tab:: Python 3.14
+
+      .. code-block:: shell
+
+         $ python Tools/wasm/wasi configure-build-python --quiet -- --config-cache --with-pydebug
+         $ python Tools/wasm/wasi make-build-python --quiet
+         $ python Tools/wasm/wasi configure-host --quiet -- --config-cache
+         $ python Tools/wasm/wasi make-host --quiet
+
+   .. tab:: Python 3.13
+
+      .. code-block:: shell
+
+         $ python Tools/wasm/wasi.py configure-build-python --quiet -- --config-cache --with-pydebug
+         $ python Tools/wasm/wasi.py make-build-python --quiet
+         $ python Tools/wasm/wasi.py configure-host --quiet -- --config-cache
+         $ python Tools/wasm/wasi.py make-host --quiet
+
+   .. note::
+
+      The ``configure-host`` command infers the use of ``--with-pydebug`` from the
+      build Python.
+
+   Running the separate commands after ``build`` is useful if you, for example,
+   only want to run the ``make-host`` step after making code changes.
+
+   Once everything is complete, there will be a
+   ``cross-build/wasm32-wasip1/python.sh`` helper file which you can use to run the
+   ``python.wasm`` file (see the output from the ``configure-host`` subcommand):
 
    .. code-block:: shell
 
-      python Platforms/WASI build --quiet -- --config-cache --with-pydebug
+      cross-build/wasm32-wasip1/python.sh --version
 
-.. tab:: Python 3.14
-
-   .. code-block:: shell
-
-      python Tools/wasm/wasi build --quiet -- --config-cache --with-pydebug
-
-.. tab:: Python 3.13
+   You can also use ``Makefile`` targets and they will work as expected thanks to
+   the ``HOSTRUNNER`` environment variable having been set to a similar value as
+   used in ``python.sh``:
 
    .. code-block:: shell
 
-      python Tools/wasm/wasi.py build --quiet -- --config-cache --with-pydebug
+      make -C cross-build/wasm32-wasip1 test
 
-That single command will configure and build both the build Python and the
-WASI build in the ``cross-build/`` directory.
+   .. note::
 
-You can also do each configuration and build step separately; the command above
-is a convenience wrapper around the following commands:
+      WASI uses a *capability-based* security model. This means that the WASI host
+      does not give full access to your machine unless you tell it to. This
+      also means things like files can end up being mapped to a different path
+      inside the WASI host. So, if you try passing a file path to
+      ``python.wasm``/ ``python.sh``, it needs to match the path **inside** the
+      WASI host, not the path on your machine (much like using a container).
 
-.. tab:: Python 3.15+
+   .. _WASI: https://wasi.dev
+   .. _wasi-libc: https://github.com/WebAssembly/wasi-libc
+   .. _WASI SDK: https://github.com/WebAssembly/wasi-sdk
+   .. _wasmtime: https://wasmtime.dev
+   .. _WebAssembly: https://webassembly.org
+
+.. tab:: Emscripten
+
+   Emscripten_ is a complete open-source compiler toolchain. It compiles C/C++ code
+   into WebAssembly_/JavaScript executables, for use in JavaScript runtimes,
+   including browsers and Node.js.
+
+   .. note::
+
+      The instructions below assume a Unix-based OS due to cross-compilation for
+      CPython being designed for ``./configure`` / ``make``.
+
+   To build for Emscripten, you will need to cross-compile CPython. This requires a
+   C compiler just like building for :ref:`Unix <unix-compiling>`. The Node Version
+   Manager (``nvm``) must also be on your path.
+
+   Building for Emscripten requires doing a cross-build where you have a *build*
+   Python to help produce an Emscripten build of CPython. This means you build
+   CPython twice: once to have a version of Python for the build system to use and
+   another that's the build you ultimately care about (that is, the build Python is
+   not meant for use by you directly, only the build system).
+
+   The simplest way to build Emscripten is to run:
+
+   .. code-block:: sh
+
+      export EMSDK_CACHE=$PWD/cross-build/emsdk
+      python3 Platforms/emscripten install-emscripten
+      python3 Platforms/emscripten build all
+
+   ``install-emscripten`` downloads and installs the version of the Emscripten SDK
+   required, placing it in the ``EMSDK_CACHE`` directory.
+   ``build all`` will:
+
+   1. Build a copy of Python that can run on the host machine (the "build" python);
+   2. Use nvm_ to ensure that the needed version of Node is installed;
+   3. Download the code for all the binary dependencies of Python (such as
+      ``libffi`` and ``mpdecimal``), and compile them for Emscripten; and
+   4. Build a copy of Python that can run on Emscripten (the "host" python).
+
+   The built binary dependencies are cached inside the Emscripten cache directory.
+   Once built for a given Emscripten version, they will not be rebuilt on
+   subsequent runs unless there is a change in the version or build script for the
+   dependency.
+
+   It is assumed that nvm_ is installed in ``${HOME}/.nvm``. If you don't have nvm
+   installed or don't want to use it, you can pass ``--host-runner node`` to the
+   ``build`` command. The argument should either be the name of an executable that
+   can be found on the ``PATH`` or a relative or absolute path to an executable.
+
+   If you omit the ``EMSDK_CACHE`` environment variable, the build script will
+   assume that the current environment has the Emscripten tools available. You are
+   responsible for downloading and activating those tools in your environment. The
+   version of Emscripten and Node that is required to build Python is defined in
+   the :cpy-file:`Platforms/emscripten/config.toml` configuration file.
+
+   There are two environment variables that can be used to control the operation of
+   the ``Platforms/emscripten`` build script:
+
+   * ``EMSDK_CACHE`` (or the ``--emsdk-cache`` flag) controls the location of the
+     Emscripten SDK cache directory. You can use this environment variable instead
+     of passing the ``--emsdk-cache`` flag. When set, the build script will
+     validate that the required Emscripten version is present in the cache and will
+     exit with an error if it is not; run ``install-emscripten`` to populate the
+     cache.
+   * ``CROSS_BUILD_DIR`` (or the ``--cross-build-dir`` flag) defines the location
+     of the ``cross-build`` directory that will be used for builds. This can be
+     useful if you need to maintain builds of multiple versions of Python
+     side by side.
+
+   It is possible (but not necessary) to enable ``ccache`` for Emscripten builds
+   by setting the ``EM_COMPILER_WRAPPER`` environment variable:
+
+   .. code-block:: sh
+
+      export EM_COMPILER_WRAPPER=ccache
+
+   To get a debug build of CPython for Emscripten, use:
 
    .. code-block:: shell
 
-      $ python Platforms/WASI configure-build-python --quiet -- --config-cache --with-pydebug
-      $ python Platforms/WASI make-build-python --quiet
-      $ python Platforms/WASI configure-host --quiet -- --config-cache
-      $ python Platforms/WASI make-host --quiet
+      python3 Platforms/emscripten build all -- --with-pydebug
 
-.. tab:: Python 3.14
+   That single command will configure and build both the build Python and the
+   Emscripten build in ``cross-build/build`` and
+   ``cross-build/wasm32-emscripten/build/python/``, respectively.
 
-   .. code-block:: shell
+   The ``Platforms/emscripten`` script has a number of other entry points that allow for
+   fine-grained execution of each part of an Emscripten build; run
+   ``python3 Platforms/emscripten --help`` for more details.
 
-      $ python Tools/wasm/wasi configure-build-python --quiet -- --config-cache --with-pydebug
-      $ python Tools/wasm/wasi make-build-python --quiet
-      $ python Tools/wasm/wasi configure-host --quiet -- --config-cache
-      $ python Tools/wasm/wasi make-host --quiet
 
-.. tab:: Python 3.13
+   Once the build is complete, you can run Python code using:
 
    .. code-block:: shell
 
-      $ python Tools/wasm/wasi.py configure-build-python --quiet -- --config-cache --with-pydebug
-      $ python Tools/wasm/wasi.py make-build-python --quiet
-      $ python Tools/wasm/wasi.py configure-host --quiet -- --config-cache
-      $ python Tools/wasm/wasi.py make-host --quiet
+      python3 Platforms/emscripten run ./path/to/script.py
 
-.. note::
-
-   The ``configure-host`` command infers the use of ``--with-pydebug`` from the
-   build Python.
-
-Running the separate commands after ``build`` is useful if you, for example,
-only want to run the ``make-host`` step after making code changes.
-
-Once everything is complete, there will be a
-``cross-build/wasm32-wasip1/python.sh`` helper file which you can use to run the
-``python.wasm`` file (see the output from the ``configure-host`` subcommand):
-
-.. code-block:: shell
-
-   cross-build/wasm32-wasip1/python.sh --version
-
-You can also use ``Makefile`` targets and they will work as expected thanks to
-the ``HOSTRUNNER`` environment variable having been set to a similar value as
-used in ``python.sh``:
-
-.. code-block:: shell
-
-   make -C cross-build/wasm32-wasip1 test
-
-.. note::
-
-   WASI uses a *capability-based* security model. This means that the WASI host
-   does not give full access to your machine unless you tell it to. This
-   also means things like files can end up being mapped to a different path
-   inside the WASI host. So, if you try passing a file path to
-   ``python.wasm``/ ``python.sh``, it needs to match the path **inside** the
-   WASI host, not the path on your machine (much like using a container).
-
-.. _WASI: https://wasi.dev
-.. _wasi-libc: https://github.com/WebAssembly/wasi-libc
-.. _WASI SDK: https://github.com/WebAssembly/wasi-sdk
-.. _wasmtime: https://wasmtime.dev
-.. _WebAssembly: https://webassembly.org
-
-
-Emscripten
-----------
-
-Emscripten_ is a complete open-source compiler toolchain. It compiles C/C++ code
-into WebAssembly_/JavaScript executables, for use in JavaScript runtimes,
-including browsers and Node.js.
-
-.. note::
-
-   The instructions below assume a Unix-based OS due to cross-compilation for
-   CPython being designed for ``./configure`` / ``make``.
-
-To build for Emscripten, you will need to cross-compile CPython. This requires a
-C compiler just like building for :ref:`Unix <unix-compiling>`. The Node Version
-Manager (``nvm``) must also be on your path.
-
-Building for Emscripten requires doing a cross-build where you have a *build*
-Python to help produce an Emscripten build of CPython. This means you build
-CPython twice: once to have a version of Python for the build system to use and
-another that's the build you ultimately care about (that is, the build Python is
-not meant for use by you directly, only the build system).
-
-The simplest way to build Emscripten is to run:
-
-.. code-block:: sh
-
-   export EMSDK_CACHE=$PWD/cross-build/emsdk
-   python3 Platforms/emscripten install-emscripten
-   python3 Platforms/emscripten build all
-
-``install-emscripten`` downloads and installs the version of the Emscripten SDK
-required, placing it in the ``EMSDK_CACHE`` directory.
-``build all`` will:
-
-1. Build a copy of Python that can run on the host machine (the "build" python);
-2. Use nvm_ to ensure that the needed version of Node is installed;
-3. Download the code for all the binary dependencies of Python (such as
-   ``libffi`` and ``mpdecimal``), and compile them for Emscripten; and
-4. Build a copy of Python that can run on Emscripten (the "host" python).
-
-The built binary dependencies are cached inside the Emscripten cache directory.
-Once built for a given Emscripten version, they will not be rebuilt on
-subsequent runs unless there is a change in the version or build script for the
-dependency.
-
-It is assumed that nvm_ is installed in ``${HOME}/.nvm``. If you don't have nvm
-installed or don't want to use it, you can pass ``--host-runner node`` to the
-``build`` command. The argument should either be the name of an executable that
-can be found on the ``PATH`` or a relative or absolute path to an executable.
-
-If you omit the ``EMSDK_CACHE`` environment variable, the build script will
-assume that the current environment has the Emscripten tools available. You are
-responsible for downloading and activating those tools in your environment. The
-version of Emscripten and Node that is required to build Python is defined in
-the :cpy-file:`Platforms/emscripten/config.toml` configuration file.
-
-There are two environment variables that can be used to control the operation of
-the ``Platforms/emscripten`` build script:
-
-* ``EMSDK_CACHE`` (or the ``--emsdk-cache`` flag) controls the location of the
-  Emscripten SDK cache directory. You can use this environment variable instead
-  of passing the ``--emsdk-cache`` flag. When set, the build script will
-  validate that the required Emscripten version is present in the cache and will
-  exit with an error if it is not; run ``install-emscripten`` to populate the
-  cache.
-* ``CROSS_BUILD_DIR`` (or the ``--cross-build-dir`` flag) defines the location
-  of the ``cross-build`` directory that will be used for builds. This can be
-  useful if you need to maintain builds of multiple versions of Python
-  side by side.
-
-It is possible (but not necessary) to enable ``ccache`` for Emscripten builds
-by setting the ``EM_COMPILER_WRAPPER`` environment variable:
-
-.. code-block:: sh
-
-   export EM_COMPILER_WRAPPER=ccache
-
-To get a debug build of CPython for Emscripten, use:
-
-.. code-block:: shell
-
-   python3 Platforms/emscripten build all -- --with-pydebug
-
-That single command will configure and build both the build Python and the
-Emscripten build in ``cross-build/build`` and
-``cross-build/wasm32-emscripten/build/python/``, respectively.
-
-The ``Platforms/emscripten`` script has a number of other entry points that allow for
-fine-grained execution of each part of an Emscripten build; run
-``python3 Platforms/emscripten --help`` for more details.
-
-
-Once the build is complete, you can run Python code using:
-
-.. code-block:: shell
-
-   python3 Platforms/emscripten run ./path/to/script.py
-
-You can run the CPython test suite using:
-
-.. code-block:: shell
-
-   python3 Platforms/emscripten run --test
-
-Additional instructions for running the resulting builds (through Node.js and/or
-through web browsers) are available in the CPython repository at
-:cpy-file:`Platforms/emscripten/README.md`.
-
-.. _Emscripten: https://emscripten.org/
-.. _WebAssembly: https://webassembly.org
-.. _nvm: https://github.com/nvm-sh/nvm#intro
-
-Android
--------
-
-Build and test instructions for Android are maintained in the CPython repository
-at :cpy-file:`Platforms/Android/README.md`.
-
-iOS
----
-
-Compiling Python for iOS requires a macOS machine, on a recent version of macOS,
-running a recent version of Xcode. Apple expects developers to keep their
-operating systems and tools up-to-date; if your macOS version is more than one
-major release out of date, or your Xcode version is more than a couple of minor
-versions out of date, you'll likely encounter difficulties. It is not possible
-to compile for iOS using Windows or Linux as a build machine.
-
-A complete build for Python on iOS requires compiling CPython four times: once for
-macOS; then once for each of the three underlying platforms used by iOS:
-
-* An ARM64 device (an iPhone or iPad);
-* An ARM64 simulator running on a recent macOS machine; and
-* An x86_64 simulator running on older macOS machine.
-
-You will need an existing Python 3 interpreter to build Python. From the root of
-a CPython code checkout, run the following:
-
-.. tab:: Python 3.15+
+   You can run the CPython test suite using:
 
    .. code-block:: shell
 
-       $ python3 Platforms/Apple build iOS all
+      python3 Platforms/emscripten run --test
 
-.. tab:: Python 3.14
+   Additional instructions for running the resulting builds (through Node.js and/or
+   through web browsers) are available in the CPython repository at
+   :cpy-file:`Platforms/emscripten/README.md`.
 
-   .. code-block:: shell
+   .. _Emscripten: https://emscripten.org/
+   .. _WebAssembly: https://webassembly.org
+   .. _nvm: https://github.com/nvm-sh/nvm#intro
 
-       $ python3 Apple build iOS all
+.. tab:: Android
 
-.. tab:: Python 3.13
+   Build and test instructions for Android are maintained in the CPython repository
+   at :cpy-file:`Platforms/Android/README.md`.
 
-   Python 3.13 requires explicitly invoking ``configure`` and ``make`` for each
-   platform. For example, to build for the ARM64 simulator, run:
+.. tab:: iOS
 
-   .. code-block:: shell
+   Compiling Python for iOS requires a macOS machine, on a recent version of macOS,
+   running a recent version of Xcode. Apple expects developers to keep their
+   operating systems and tools up-to-date; if your macOS version is more than one
+   major release out of date, or your Xcode version is more than a couple of minor
+   versions out of date, you'll likely encounter difficulties. It is not possible
+   to compile for iOS using Windows or Linux as a build machine.
 
-       $ export PATH="$(pwd)/iOS/Resources/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/Apple/usr/bin"
-       $ ./configure \
-             LIBLZMA_CFLAGS="-Ipath/to/xz/include" \
-             LIBLZMA_LIBS="-Lpath/to/xz/lib -llzma" \
-             BZIP2_CFLAGS="-Ipath/to/bzip2/include" \
-             BZIP2_LIBS="-Lpath/to/bzip2/lib -lbz2" \
-             LIBFFI_CFLAGS="-Ipath/to/libffi/include" \
-             LIBFFI_LIBS="-Lpath/to/libffi/lib -lffi" \
-             --with-openssl="path/to/openssl" \
-             --host=arm64-apple-ios-simulator \
-             --build=arm64-apple-darwin \
-             --with-build-python=path/to/python3.13 \
-             --enable-framework
-       $ make -j4 all
-       $ make install
+   A complete build for Python on iOS requires compiling CPython four times: once for
+   macOS; then once for each of the three underlying platforms used by iOS:
 
-   The ``--host`` argument should be one of ``arm64-apple-ios-simulator``,
-   ``x64_64-apple-ios-simulator`` or ``arm64-apple-ios``. Your ``PATH`` should
-   be kept to a minimum to avoid inadvertently linking ARM64 macOS binaries into
-   your iOS project. You must specify a path to pre-compiled binary dependencies.
+   * An ARM64 device (an iPhone or iPad);
+   * An ARM64 simulator running on a recent macOS machine; and
+   * An x86_64 simulator running on older macOS machine.
 
-   Once you have built an Apple Framework for each architecture, you will need
-   to manually construct an XCframework.
+   You will need an existing Python 3 interpreter to build Python. From the root of
+   a CPython code checkout, run the following:
 
-This will:
+   .. tab:: Python 3.15+
 
-1. Build a copy of Python that can run on macOS (the "build" python);
-2. Download pre-compiled binaries for dependencies of CPython (such as
-   ``libFFI`` and ``xz``)
-3. Build a copy of Python for each supported iOS architecture (x86_64 simulator,
-   ARM64 simulator, and ARM64 device); and
-4. Generate a release artefact for iOS
+      .. code-block:: shell
 
-Once this build completes, the ``cross-build/iOS`` folder will contain a
-``Python.xcframework``, and the ``cross-build/dist`` folder will contain a
-release tarball.
+          $ python3 Platforms/Apple build iOS all
 
-To run the test suite on iOS, run:
+   .. tab:: Python 3.14
 
-.. tab:: Python 3.15+
+      .. code-block:: shell
 
-   .. code-block:: shell
+          $ python3 Apple build iOS all
 
-       $ python3 Platforms/Apple test iOS
+   .. tab:: Python 3.13
 
-.. tab:: Python 3.14
+      Python 3.13 requires explicitly invoking ``configure`` and ``make`` for each
+      platform. For example, to build for the ARM64 simulator, run:
 
-   .. code-block:: shell
+      .. code-block:: shell
 
-       $ python3 Apple test iOS
+          $ export PATH="$(pwd)/iOS/Resources/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/Apple/usr/bin"
+          $ ./configure \
+                LIBLZMA_CFLAGS="-Ipath/to/xz/include" \
+                LIBLZMA_LIBS="-Lpath/to/xz/lib -llzma" \
+                BZIP2_CFLAGS="-Ipath/to/bzip2/include" \
+                BZIP2_LIBS="-Lpath/to/bzip2/lib -lbz2" \
+                LIBFFI_CFLAGS="-Ipath/to/libffi/include" \
+                LIBFFI_LIBS="-Lpath/to/libffi/lib -lffi" \
+                --with-openssl="path/to/openssl" \
+                --host=arm64-apple-ios-simulator \
+                --build=arm64-apple-darwin \
+                --with-build-python=path/to/python3.13 \
+                --enable-framework
+          $ make -j4 all
+          $ make install
 
-.. tab:: Python 3.13
+      The ``--host`` argument should be one of ``arm64-apple-ios-simulator``,
+      ``x64_64-apple-ios-simulator`` or ``arm64-apple-ios``. Your ``PATH`` should
+      be kept to a minimum to avoid inadvertently linking ARM64 macOS binaries into
+      your iOS project. You must specify a path to pre-compiled binary dependencies.
 
-   .. code-block:: shell
+      Once you have built an Apple Framework for each architecture, you will need
+      to manually construct an XCframework.
 
-       $ make testios
+   This will:
 
-The full test suite takes approximately 12 minutes to run on a 2022 M1 MacBook
-Pro, plus a couple of extra minutes to build the testbed application and boot
-the simulator. You should see an iOS simulator appear during the
-testing process; the simulator will boot to an iOS landing screen, the testbed
-app will be installed, and then started. The screen of the simulator will be
-black while the test suite is running. When the test suite completes, success or
-failure will be reported at the command line.
+   1. Build a copy of Python that can run on macOS (the "build" python);
+   2. Download pre-compiled binaries for dependencies of CPython (such as
+      ``libFFI`` and ``xz``)
+   3. Build a copy of Python for each supported iOS architecture (x86_64 simulator,
+      ARM64 simulator, and ARM64 device); and
+   4. Generate a release artefact for iOS
 
-Two environment variables can be used to configure the operation of the Apple
-build script:
+   Once this build completes, the ``cross-build/iOS`` folder will contain a
+   ``Python.xcframework``, and the ``cross-build/dist`` folder will contain a
+   release tarball.
 
-* ``CACHE_DIR`` defines the location where downloaded artefacts, such
-  as precompiled ``libFFI`` and ``xz`` binaries, will be stored.
-* ``CROSS_BUILD_DIR`` defines the name of the ``cross-build`` directory
-  that will be used for builds. This can be useful if you need to maintain
-  builds of multiple versions of Python.
+   To run the test suite on iOS, run:
 
-The ``Platforms/Apple`` script has a number of other entry points that allow for
-fine-grained execution of each part of an iOS build; run ``python3
-Platforms/Apple --help`` for more details.
+   .. tab:: Python 3.15+
 
-You can also run the test suite in Xcode itself. This is required if you want to
-run on a physical device. See the `iOS README
-<https://github.com/python/cpython/blob/main/Platforms/Apple/iOS/README.md#debugging-test-failures>`__
-for details.
+      .. code-block:: shell
+
+          $ python3 Platforms/Apple test iOS
+
+   .. tab:: Python 3.14
+
+      .. code-block:: shell
+
+          $ python3 Apple test iOS
+
+   .. tab:: Python 3.13
+
+      .. code-block:: shell
+
+          $ make testios
+
+   The full test suite takes approximately 12 minutes to run on a 2022 M1 MacBook
+   Pro, plus a couple of extra minutes to build the testbed application and boot
+   the simulator. You should see an iOS simulator appear during the
+   testing process; the simulator will boot to an iOS landing screen, the testbed
+   app will be installed, and then started. The screen of the simulator will be
+   black while the test suite is running. When the test suite completes, success or
+   failure will be reported at the command line.
+
+   Two environment variables can be used to configure the operation of the Apple
+   build script:
+
+   * ``CACHE_DIR`` defines the location where downloaded artefacts, such
+     as precompiled ``libFFI`` and ``xz`` binaries, will be stored.
+   * ``CROSS_BUILD_DIR`` defines the name of the ``cross-build`` directory
+     that will be used for builds. This can be useful if you need to maintain
+     builds of multiple versions of Python.
+
+   The ``Platforms/Apple`` script has a number of other entry points that allow for
+   fine-grained execution of each part of an iOS build; run ``python3
+   Platforms/Apple --help`` for more details.
+
+   You can also run the test suite in Xcode itself. This is required if you want to
+   run on a physical device. See the `iOS README
+   <https://github.com/python/cpython/blob/main/Platforms/Apple/iOS/README.md#debugging-test-failures>`__
+   for details.
 
 .. _regenerate_configure:
 
