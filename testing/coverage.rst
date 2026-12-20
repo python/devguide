@@ -115,8 +115,8 @@ to install coverage.
 
     .. code-block:: dosbatch
 
-        python.bat -m venv ..\\cpython-venv
-        ..\\cpython-venv\\Scripts\\activate.bat
+        python.bat -m venv ..\cpython-venv
+        ..\cpython-venv\Scripts\activate.bat
         pip install coverage
 
 You can now use python without the ./ for the rest of these instructions, as
