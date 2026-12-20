@@ -14,3 +14,4 @@ Getting started
    pull-request-lifecycle
    getting-help
    ai-tools
+   practice
