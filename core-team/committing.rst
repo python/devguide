@@ -51,9 +51,10 @@ to enter the public source tree. Ask yourself the following questions:
 * **Were appropriate labels added to signify necessary backporting of the pull request?**
    If it is determined that a pull request needs to be
    backported into one or more of the maintenance branches, then a core
-   developer can apply the label ``needs backport to X.Y`` to the pull
-   request. Once the backport pull request has been created, remove the
-   ``needs backport to X.Y`` label from the original pull request. (Only
+   developer can apply the label ``needs backport to bugfix branches`` or
+   ``needs backport to all branches`` to the pull request, or
+   ``needs backport to X.Y`` to target specific branches.
+   See :ref:`github-pr-labels` for details. (Only
    the core team and members of the :ref:`Python Triage Team <triage-team>`
    can apply labels to GitHub pull requests).
 
