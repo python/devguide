@@ -161,8 +161,20 @@ to trigger specific bot behaviors.
 * :gh-label:`DO-NOT-MERGE`: for PRs that shouldn't be merged in their current
   state.  It also prevents `miss-islington`_ from being able to automatically
   merge the PR.
-* :samp:`needs backport to {X.Y}`: used to indicate which branches the PR
-  should be backported to.  Once the PR is merged, ``miss-islington`` will
+* :gh-label:`needs backport to bugfix branches <needs%20backport%20to%20bugfix%20branches>`
+  and :gh-label:`needs backport to all branches <needs%20backport%20to%20all%20branches>`:
+  used to indicate that the PR should be backported to
+  all :ref:`bugfix <maintbranch>` branches
+  (including a prerelease branch in beta or release candidate phase),
+  or to all bugfix and :ref:`security <secbranch>` branches.
+  When the PR is merged, `bedevere`_ replaces them with the matching
+  :samp:`needs backport to {X.Y}` labels.
+  The branches are chosen at merge time, not when the label was added,
+  so the label stays correct if a branch changes status while the PR is open.
+  Adding one of these labels to an already merged PR expands it straight away.
+* :samp:`needs backport to {X.Y}`: used to indicate a specific branch the PR
+  should be backported to, when the labels above don't fit.
+  Once the PR is merged, ``miss-islington`` will
   automatically attempt to create backport PRs for the versions indicated
   by these labels.
   See also :ref:`the status of the Python branches <branchstatus>` for a list
