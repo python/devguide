@@ -58,10 +58,6 @@ These labels are mostly used to specify which :ref:`part of the codebase
   (written in Python) and other changes related to tests, :mod:`unittest`,
   or :mod:`doctest`.
 
-If an issue or PR only requires documentation changes, use :gh-label:`docs`.
-Code-specific component labels such as :gh-label:`stdlib`,
-:gh-label:`extension-modules`, or :gh-label:`interpreter-core` typically
-do not apply.
 
 OS labels
 =========
