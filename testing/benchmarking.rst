@@ -40,11 +40,11 @@ kind of build.
 
 .. _benchmarking-pgo:
 
-Profile Guided Optimization (PGO)
----------------------------------
+Profile-guided optimization
+---------------------------
 
-:option:`python:--enable-optimizations` (``PCbuild\build.bat --pgo`` on
-Windows) enables Profile Guided Optimization (PGO). It builds an instrumented
+:option:`python:--enable-optimizations` (``Platforms\Windows\build.bat --pgo`` on
+Windows) enables profile-guided optimization (PGO). It builds an instrumented
 interpreter, runs :envvar:`python:PROFILE_TASK` with it to collect a profile,
 and rebuilds the interpreter using that profile. See
 :cpy-file:`Lib/test/libregrtest/pgo.py` for the tests that are run by default.
@@ -56,10 +56,10 @@ module, check whether its tests are part of the profiling task.
 
 .. _benchmarking-lto:
 
-Link Time Optimization (LTO)
-----------------------------
+Link-time optimization
+----------------------
 
-:option:`python:--with-lto` enables Link Time Optimization (LTO). It lets the
+:option:`python:--with-lto` enables link-time optimization (LTO). It lets the
 compiler inline calls across C files, but not between the interpreter and an
 extension module built as a shared library. An LTO build takes much longer, so
 use it only when the change is in code linked into the interpreter.
@@ -89,7 +89,7 @@ usually be used through :envvar:`python:PYTHONPATH`:
    $ ./python -m pyperf timeit 'pass'
 
 For a single statement, use :ref:`pyperf timeit <pyperf:timeit_cmd>`. It takes
-the same arguments as :mod:`!timeit`:
+similar arguments to :mod:`!timeit`:
 
 .. code-block:: console
 
@@ -151,8 +151,8 @@ When writing a benchmark:
   and include the cases that the change could slow down.
 * When the code paths depend on the input, consider random inputs of various
   sizes.
-* Use realistic inputs (a list containing the same value 100,000 times is
-  not).
+* Use realistic inputs. A list containing the same value 100,000 times is
+  not.
 
 .. _benchmarking-import:
 
