@@ -484,18 +484,18 @@ We describe the minimal steps for compiling on Windows using MSVC.
      :caption: :cpy-file:`Platforms/Windows/pythoncore.vcxproj`
      :emphasize-lines: 4, 11-12
 
-     <!-- group with header files ..\Modules\<MODULE>.h -->
+     <!-- group with header files ..\..\Modules\<MODULE>.h -->
      <ItemGroup>
        ...
-       <ClInclude Include="..\Modules\_foo\helper.h" />
+       <ClInclude Include="..\..\Modules\_foo\helper.h" />
        ...
      </ItemGroup>
 
-     <!-- group with source files ..\Modules\<MODULE>.c -->
+     <!-- group with source files ..\..\Modules\<MODULE>.c -->
      <ItemGroup>
        ...
-       <ClCompile Include="..\Modules\_foo\_foomodule.c" />
-       <ClCompile Include="..\Modules\_foo\helper.c" />
+       <ClCompile Include="..\..\Modules\_foo\_foomodule.c" />
+       <ClCompile Include="..\..\Modules\_foo\helper.c" />
        ...
      </ItemGroup>
 
@@ -505,22 +505,22 @@ We describe the minimal steps for compiling on Windows using MSVC.
      :caption: :cpy-file:`Platforms/Windows/pythoncore.vcxproj.filters`
      :emphasize-lines: 4-6, 13-18
 
-     <!-- group with header files ..\Modules\<MODULE>.h -->
+     <!-- group with header files ..\..\Modules\<MODULE>.h -->
      <ItemGroup>
        ...
-       <ClInclude Include="..\Modules\_foo\helper.h">
+       <ClInclude Include="..\..\Modules\_foo\helper.h">
          <Filter>Modules\_foo</Filter>
        </ClInclude>
        ...
      </ItemGroup>
 
-     <!-- group with source files ..\Modules\<MODULE>.c -->
+     <!-- group with source files ..\..\Modules\<MODULE>.c -->
      <ItemGroup>
        ...
-       <ClCompile Include="..\Modules\_foo\_foomodule.c">
+       <ClCompile Include="..\..\Modules\_foo\_foomodule.c">
          <Filter>Modules\_foo</Filter>
        </ClCompile>
-       <ClCompile Include="..\Modules\_foo\helper.c">
+       <ClCompile Include="..\..\Modules\_foo\helper.c">
          <Filter>Modules\_foo</Filter>
        </ClCompile>
        ...
