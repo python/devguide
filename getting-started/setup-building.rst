@@ -532,7 +532,8 @@ By default, it builds in the ``Release`` configuration
 and for the 64-bit ``x64`` platform rather than 32-bit ``Win32``;
 use ``-c`` and ``-p`` to control build config and platform, respectively.
 
-After this build succeeds, you can open the ``Platforms\Windows\pcbuild.sln`` solution
+After this build succeeds, you can open the ``Platforms\Windows\pcbuild.sln``
+solution (``PCbuild\pcbuild.sln`` in Python 3.15 and earlier)
 in the Visual Studio IDE to continue development, if you prefer.
 When building in Visual Studio,
 make sure to select build settings that match what you used with the script
