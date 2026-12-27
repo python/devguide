@@ -513,9 +513,17 @@ if you don't already have it installed.
 Your first build should use the command line to ensure any external dependencies
 are downloaded:
 
-.. code-block:: batch
+.. tab:: Python 3.16+
 
-   PCbuild\build.bat -c Debug
+   .. code-block:: batch
+
+      Platforms\Windows\build.bat -c Debug
+
+.. tab:: Python 3.15 and earlier
+
+   .. code-block:: batch
+
+      PCbuild\build.bat -c Debug
 
 The above command line build uses the ``-c Debug`` argument
 to build in the ``Debug`` configuration,
@@ -524,7 +532,8 @@ By default, it builds in the ``Release`` configuration
 and for the 64-bit ``x64`` platform rather than 32-bit ``Win32``;
 use ``-c`` and ``-p`` to control build config and platform, respectively.
 
-After this build succeeds, you can open the ``PCbuild\pcbuild.sln`` solution
+After this build succeeds, you can open the ``Platforms\Windows\pcbuild.sln``
+solution (``PCbuild\pcbuild.sln`` in Python 3.15 and earlier)
 in the Visual Studio IDE to continue development, if you prefer.
 When building in Visual Studio,
 make sure to select build settings that match what you used with the script
@@ -547,12 +556,12 @@ You can run the build of Python you've compiled with:
 
    PCbuild\amd64\python_d.exe
 
-See the `PCBuild readme`_ for more details on what other software is necessary
+See the `Windows build readme`_ for more details on what other software is necessary
 and how to build.
 
 .. _Victor Stinner's guide: https://web.archive.org/web/20220907075854/https://cpython-core-tutorial.readthedocs.io/en/latest/build_cpython_windows.html
 .. _Visual Studio: https://visualstudio.microsoft.com/
-.. _PCBuild readme: https://github.com/python/cpython/blob/main/PCbuild/readme.txt
+.. _Windows build readme: https://github.com/python/cpython/blob/main/Platforms/Windows/readme.txt
 .. _Git for Windows download from the official Git website: https://git-scm.com/download/win
 
 
@@ -1086,15 +1095,20 @@ every rule.
      Code for all built-in types.
 
 ``PC``
-     Windows-specific code.
+     Deprecated entry point for ``PC/layout``, which has moved to
+     ``Platforms/Windows/layout``. To be removed in Python 3.21.
 
 ``PCbuild``
-     Build files for the version of MSVC currently used for the Windows
-     installers provided on python.org.
+     Build output on Windows. Also contains deprecated wrappers for
+     scripts that have moved to ``Platforms/Windows``,
+     to be removed in Python 3.21.
 
 ``Parser``
      Code related to the parser. The definition of the AST nodes is also kept
      here.
+
+``Platforms``
+     Platform-specific code and build files.
 
 ``Programs``
      Source code for C executables, including the main function for the
