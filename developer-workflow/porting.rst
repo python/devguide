@@ -106,7 +106,7 @@ and relevant for porting work and fixing platform-specific issues
    * - **Windows** [t1]_
      - :gh-python-team:`windows-team`, :github-user:`pfmoore`
      - `Usage <https://docs.python.org/3/using/windows.html>`__,
-       :cpy-file:`Platforms/Windows`,
+       :cpy-file:`Platforms/Windows`
    * - **Cross-Platform**
      -
      -
