@@ -561,7 +561,7 @@ and how to build.
 
 .. _Victor Stinner's guide: https://web.archive.org/web/20220907075854/https://cpython-core-tutorial.readthedocs.io/en/latest/build_cpython_windows.html
 .. _Visual Studio: https://visualstudio.microsoft.com/
-.. _Windows build: https://github.com/python/cpython/blob/main/Platforms/Windows/readme.txt
+.. _Windows build readme: https://github.com/python/cpython/blob/main/Platforms/Windows/readme.txt
 .. _Git for Windows download from the official Git website: https://git-scm.com/download/win
 
 
