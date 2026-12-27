@@ -1098,8 +1098,9 @@ every rule.
      ``Platforms/Windows/layout``. To be removed in Python 3.21.
 
 ``PCbuild``
-     Compatibility directory for Windows build files, retained for
-     backward compatibility. Build output is also stored here.
+     Build output on Windows. Also contains deprecated wrappers for
+     scripts that have moved to ``Platforms/Windows``,
+     to be removed in Python 3.21.
 
 ``Parser``
      Code related to the parser. The definition of the AST nodes is also kept
