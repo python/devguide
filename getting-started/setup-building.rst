@@ -513,9 +513,17 @@ if you don't already have it installed.
 Your first build should use the command line to ensure any external dependencies
 are downloaded:
 
-.. code-block:: batch
+.. tab:: Python 3.16+
 
-   Platforms\Windows\build.bat -c Debug
+   .. code-block:: batch
+
+      Platforms\Windows\build.bat -c Debug
+
+.. tab:: Python 3.15 and earlier
+
+   .. code-block:: batch
+
+      PCbuild\build.bat -c Debug
 
 The above command line build uses the ``-c Debug`` argument
 to build in the ``Debug`` configuration,
