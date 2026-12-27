@@ -1097,6 +1097,9 @@ every rule.
      Code related to the parser. The definition of the AST nodes is also kept
      here.
 
+``Platforms``
+     Platform-specific code and build files.
+
 ``Programs``
      Source code for C executables, including the main function for the
      CPython interpreter.
