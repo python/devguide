@@ -455,10 +455,10 @@ Updating MSVC project files
 
 We describe the minimal steps for compiling on Windows using MSVC.
 
-* Update :cpy-file:`PC/config.c`:
+* Update :cpy-file:`Platforms/Windows/config.c`:
 
   .. code-block:: c
-     :caption: :cpy-file:`PC/config.c`
+     :caption: :cpy-file:`Platforms/Windows/config.c`
      :emphasize-lines: 3, 8
 
      ...
@@ -478,10 +478,10 @@ We describe the minimal steps for compiling on Windows using MSVC.
   here :mod:`!_foo`, with the corresponding ``PyInit_*`` function correctly
   suffixed.
 
-* Update :cpy-file:`PCbuild/pythoncore.vcxproj`:
+* Update :cpy-file:`Platforms/Windows/pythoncore.vcxproj`:
 
   .. code-block:: xml
-     :caption: :cpy-file:`PCbuild/pythoncore.vcxproj`
+     :caption: :cpy-file:`Platforms/Windows/pythoncore.vcxproj`
      :emphasize-lines: 4, 11-12
 
      <!-- group with header files ..\Modules\<MODULE>.h -->
@@ -499,10 +499,10 @@ We describe the minimal steps for compiling on Windows using MSVC.
        ...
      </ItemGroup>
 
-* Update :cpy-file:`PCbuild/pythoncore.vcxproj.filters`:
+* Update :cpy-file:`Platforms/Windows/pythoncore.vcxproj.filters`:
 
   .. code-block:: xml
-     :caption: :cpy-file:`PCbuild/pythoncore.vcxproj.filters`
+     :caption: :cpy-file:`Platforms/Windows/pythoncore.vcxproj.filters`
      :emphasize-lines: 4-6, 13-18
 
      <!-- group with header files ..\Modules\<MODULE>.h -->

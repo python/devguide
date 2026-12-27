@@ -52,7 +52,7 @@ Build Python
 
    .. code-block:: dosbatch
 
-      PCbuild\build.bat -e -d
+      Platforms\Windows\build.bat -e -d
 
 See also :ref:`more detailed instructions <compiling>`,
 :ref:`how to install and build dependencies <build-dependencies>`,

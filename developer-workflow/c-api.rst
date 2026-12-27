@@ -172,8 +172,8 @@ To add a new set of tests (or extract a set out of the monolithic
   ``Modules/_testcapimodule.c``.
 
 - Add the new C file to :cpy-file:`Modules/Setup.stdlib.in`,
-  :cpy-file:`PCbuild/_testcapi.vcxproj` and
-  :cpy-file:`PCbuild/_testcapi.vcxproj.filters`,
+  :cpy-file:`Platforms/Windows/_testcapi.vcxproj` and
+  :cpy-file:`Platforms/Windows/_testcapi.vcxproj.filters`,
   alongside the other ``_testcapi/*.c`` entries.
 
 Note that all ``Modules/_testcapi/*.c`` sources initialize the same module,
