@@ -1095,7 +1095,7 @@ every rule.
      Code for all built-in types.
 
 ``PC``
-     Deprecated entry point for ``PC\layout``, which has moved to
+     Deprecated entry point for ``PC/layout``, which has moved to
      ``Platforms/Windows/layout``. To be removed in Python 3.21.
 
 ``PCbuild``
