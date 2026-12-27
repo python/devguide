@@ -1094,8 +1094,8 @@ every rule.
      Code for all built-in types.
 
 ``PC``
-     Compatibility directory for Windows-specific code, retained for
-     backward compatibility.
+     Deprecated entry point for ``PC\layout``, which has moved to
+     ``Platforms/Windows/layout``. To be removed in Python 3.21.
 
 ``PCbuild``
      Compatibility directory for Windows build files, retained for
