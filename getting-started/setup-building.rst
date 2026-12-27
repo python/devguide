@@ -1086,11 +1086,12 @@ every rule.
      Code for all built-in types.
 
 ``PC``
-     Windows-specific code.
+     Compatibility directory for Windows-specific code, retained for
+     backward compatibility.
 
 ``PCbuild``
-     Build files for the version of MSVC currently used for the Windows
-     installers provided on python.org.
+     Compatibility directory for Windows build files, retained for
+     backward compatibility. Build output is also stored here.
 
 ``Parser``
      Code related to the parser. The definition of the AST nodes is also kept
