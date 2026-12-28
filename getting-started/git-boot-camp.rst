@@ -565,8 +565,8 @@ Backporting merged changes
 
 After a pull request has been merged into ``main``, it may need to be backported
 to one or more :ref:`maintenance <maintbranch>` or :ref:`security <secbranch>`
-branches. This is indicated by the :samp:`needs backport to {X.Y}` labels on
-the pull request.
+branches. This is indicated by the ``needs backport``
+:ref:`labels <github-pr-labels>` on the pull request.
 
 ``miss-islington`` will automatically attempt to create backport PRs for the
 versions indicated by these labels. If ``miss-islington`` cannot create a
