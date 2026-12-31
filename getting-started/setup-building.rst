@@ -876,7 +876,7 @@ a CPython code checkout, run the following:
        $ make install
 
    The ``--host`` argument should be one of ``arm64-apple-ios-simulator``,
-   ``x64_64-apple-ios-simulator`` or ``arm64-apple-ios``. Your ``PATH`` should
+   ``x86_64-apple-ios-simulator`` or ``arm64-apple-ios``. Your ``PATH`` should
    be kept to a minimum to avoid inadvertently linking ARM64 macOS binaries into
    your iOS project. You must specify a path to pre-compiled binary dependencies.
 
