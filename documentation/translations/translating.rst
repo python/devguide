@@ -37,6 +37,9 @@ For more details about translations and their progress, see
    * - `German (de) <https://docs.python.org/de/>`__
      - Swen Bachmann (:github-user:`sba72`)
      - :github:`GitHub <python/python-docs-de>`
+   * - Georgian (ka)
+     - Lev (:github-user:`LevXddd`)
+     - :github:`GitHub <LevXddd/python-docs-ka>`
    * - `Greek (el) <https://docs.python.org/el/>`__
      - | Lysandros Nikolaou (:github-user:`lysnikolaou`),
        | Fanis Petkos (:github-user:`thepetk`),
