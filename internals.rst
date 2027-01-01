@@ -4,6 +4,10 @@
 CPython's internals
 ===================
 
+For a step-by-step guide to adding a new specialization to CPython's adaptive
+interpreter, see :ref:`the bytecode specialization guide
+<bytecode-specialization>`.
+
 The CPython code base is constantly changing and evolving.
 Here's a sample of references about CPython's architecture aimed at
 building your understanding of CPython internals and its evolution:
