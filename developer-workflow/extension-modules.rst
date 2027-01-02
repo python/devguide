@@ -453,7 +453,12 @@ requirements as the ``@MODULE_<NAME_UPPER>_TRUE@<NAME>`` marker.
 Updating MSVC project files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-We describe the minimal steps for compiling on Windows using MSVC.
+We describe the minimal steps for compiling on Windows using MSVC, depending
+on whether the module is built into :cpy-file:`pythoncore.vcxproj` or built
+as a standalone ``.pyd`` extension module.
+
+Built-in extension modules
+""""""""""""""""""""""""""
 
 * Update :cpy-file:`Platforms/Windows/config.c`:
 
@@ -530,6 +535,47 @@ We describe the minimal steps for compiling on Windows using MSVC.
 
    Header files use ``<ClInclude>`` tags, whereas
    source files use ``<ClCompile>`` tags.
+
+Standalone extension modules
+""""""""""""""""""""""""""""
+
+To build :mod:`!_foo` as a separate ``.pyd`` extension module instead of
+compiling it into :cpy-file:`Platforms/Windows/pythoncore.vcxproj`:
+
+* Create :cpy-file:`Platforms/Windows/_foo.vcxproj` and
+  :cpy-file:`Platforms/Windows/_foo.vcxproj.filters` (for example, by copying
+  an existing standalone extension project such as
+  :cpy-file:`Platforms/Windows/_queue.vcxproj` and
+  :cpy-file:`Platforms/Windows/_queue.vcxproj.filters`):
+
+  * Generate a new unique ``<ProjectGuid>`` (for example, using
+    ``python -c "import uuid; print(str(uuid.uuid4()).upper())"``) and set
+    ``<RootNamespace>`` to ``_foo``.
+  * Update the ``<ClCompile>`` and ``<ClInclude>`` entries in both files to
+    reference ``..\..\Modules\_foo\_foomodule.c``,
+    ``..\..\Modules\_foo\helper.c``, and ``..\..\Modules\_foo\helper.h``.
+
+* Register the module in :cpy-file:`Platforms/Windows/pcbuild.proj` by adding
+  ``_foo`` to ``<ExtensionModules>`` (or ``<ExternalModules>`` if it requires
+  external dependencies, or ``<TestModules>`` if it is a test module):
+
+  .. code-block:: xml
+     :caption: :cpy-file:`Platforms/Windows/pcbuild.proj`
+     :emphasize-lines: 2
+
+     <!-- Extension modules -->
+     <ExtensionModules Include="_asyncio;...;_foo;..." />
+
+* Add :cpy-file:`Platforms/Windows/_foo.vcxproj` to
+  :cpy-file:`Platforms/Windows/pcbuild.sln` (either via Visual Studio's
+  *Add -> Existing Project* menu, or by adding the ``Project(...)`` and
+  ``ProjectConfigurationPlatforms`` entries with the new ``<ProjectGuid>``).
+
+.. note::
+
+   Built ``*.pyd`` files in the Windows build output directory are
+   automatically included by the packaging layout script
+   (:cpy-file:`Platforms/Windows/layout/main.py`).
 
 
 Compiling the CPython project
