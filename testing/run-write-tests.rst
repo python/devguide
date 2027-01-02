@@ -284,3 +284,6 @@ Benchmarking is useful to test that a change does not degrade performance.
 has a collection of benchmarks for all Python implementations. Documentation
 about running the benchmarks is in the `README.txt
 <https://github.com/python/pyperformance/blob/main/README.rst>`__ of the repo.
+
+See :ref:`benchmarking` for how to build Python, write a benchmark and
+report its results.

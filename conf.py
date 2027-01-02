@@ -245,6 +245,8 @@ rediraffe_redirects = {
 intersphinx_mapping = {
     'python': ('https://docs.python.org/dev', None),
     'diataxis': ('https://diataxis.fr/', None),
+    'pyperf': ('https://pyperf.readthedocs.io/en/latest/', None),
+    'pyperformance': ('https://pyperformance.readthedocs.io/', None),
 }
 
 todo_include_todos = True
