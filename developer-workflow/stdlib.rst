@@ -133,6 +133,20 @@ If the PEP is accepted, then the module will be added to the stdlib
 once the authors of the module sign
 :ref:`contributor agreements <contributor_agreement>`.
 
+
+Implementation checklist
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+When adding an accepted module to the CPython repository:
+
+* If the module is a package (a directory under :cpy-file:`Lib`), add the
+  package directory (and any subpackages) to ``LIBSUBDIRS`` in
+  :cpy-file:`Makefile.pre.in` so that ``make install`` installs it.
+* If the module adds new test subdirectories under :cpy-file:`Lib/test`,
+  add them to ``TESTSUBDIRS`` in :cpy-file:`Makefile.pre.in`.
+* If the module includes a C extension, see :ref:`extension-modules` for
+  updating the build configuration.
+
 .. _issue tracker: https://github.com/python/cpython/issues
 
 Adding a new environment variable
