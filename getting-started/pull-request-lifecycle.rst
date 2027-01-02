@@ -551,6 +551,13 @@ list anything), you will want to push your branch to your fork::
 
 This will get your changes up to GitHub.
 
+.. note::
+
+   GitHub does not accept your account password for Git operations. If
+   ``git push`` asks for a password, :ref:`set up an SSH key <vcsetup>` or see
+   GitHub's guide to `authenticating on the command line
+   <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#authenticating-with-the-command-line>`__.
+
 Now you want to
 `create a pull request from your fork
 <https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork>`__.
